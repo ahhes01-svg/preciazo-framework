@@ -1,0 +1,51 @@
+/* Tokens de diseño de Preciazo (los mismos de tema-apple.css del sitio actual). */
+@font-face {
+  font-family: "Sora";
+  src: url("/sora-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root {
+  --ap-bg: #f5f5f7;
+  --ap-surface: #ffffff;
+  --ap-fill: #e8e8ed;
+  --ap-fill-hover: #dcdce1;
+  --ap-ink: #1d1d1f;
+  --ap-ink-2: #6e6e73;
+  --ap-line: #d2d2d7;
+  --ap-blue: #0071e3;
+  --ap-blue-hover: #0068d6;
+  --ap-blue-text: #0066cc;
+  --ap-green: #1f7a35;
+  --ap-green-soft: #e8f5ec;
+  --ap-orange: #b64400;
+  --ap-font: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ap-bg: #000000;
+    --ap-surface: #1c1c1e;
+    --ap-fill: #2c2c2e;
+    --ap-fill-hover: #3a3a3c;
+    --ap-ink: #f5f5f7;
+    --ap-ink-2: #a1a1a6;
+    --ap-line: #38383a;
+    --ap-blue-text: #2997ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ap-bg); color: var(--ap-ink); font-family: var(--ap-font); }
+a { color: var(--ap-blue-text); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ap-blue); outline-offset: 2px; }
+.contenedor { width: min(1200px, 100% - 32px); margin: 0 auto; }
+.cabecera { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--ap-bg) 80%, transparent); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--ap-line); }
+.cabecera-in { display: flex; align-items: center; gap: 24px; min-height: 56px; }
+.cabecera nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.cabecera nav a { color: var(--ap-ink); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+.cabecera nav a[aria-current="page"] { color: var(--ap-blue-text); }
+.titulo { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 32px 0 6px; }
+.sub { color: var(--ap-ink-2); margin: 0 0 24px; }
+.tarjeta { background: var(--ap-surface); border-radius: var(--radius); padding: 20px; }
+.grilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.aviso { padding: 14px 16px; border-radius: 12px; background: var(--ap-fill); color: var(--ap-ink-2); }

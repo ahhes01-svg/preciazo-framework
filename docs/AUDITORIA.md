@@ -1,0 +1,86 @@
+# Auditoría del frontend actual y plan de migración
+
+Fecha: 10 dic 2026. Sitio actual: repositorio `preciazo-peru` (https://preciazo-peru.vercel.app).
+
+## 1. Cómo está hecho hoy
+
+| Capa | Qué es | Dónde |
+|---|---|---|
+| Página base | Aplicación React **ya compilada** (sin código fuente) | `public/_next/static/chunks/page-Lc7aEB_D.js` |
+| Parches | 79 reemplazos de texto sobre ese archivo compilado (71 con nombre + bloques) | `scripts/patch-frontend.js` |
+| Scripts propios | 9 archivos JS sin framework, unas 2,600 líneas, que se montan encima de React | `public/*.js` |
+| Estilos | Un CSS propio con tokens estilo Apple, que también pisa clases del compilado | `public/tema-apple.css` |
+| HTML inicial | Debe coincidir con lo que dibuja React, o aparece el error #418 | `public/index.html` |
+| Servidor y API | Node sin dependencias; motor del comparador; Neon Postgres | `server.js`, `engine/` |
+
+**Problema de fondo:** cada cambio en el buscador o en los resultados es un reemplazo de texto en
+código minificado. Es frágil (un cambio de forma rompe el parche), difícil de probar y causa
+desajustes con el HTML inicial (#418).
+
+## 2. Parches por sección (`scripts/patch-frontend.js`)
+
+| Sección | Parches | Ejemplos |
+|---|---|---|
+| Buscador y resultados | ~40 | orden por coincidencia, grupos de resultados, insignias, tarjeta («Ir», «Detalles», «Monitorear»), siluetas de carga, búsqueda desde la URL, incluir el producto elegido, precio sospechoso |
+| Monitoreados | 16 | foto, precio objetivo, historial, cambio con flecha, «más barato en otra tienda», confirmar al quitar, avisos dentro de la tarjeta |
+| Cupones | 9 | estado vigente, vencimiento, filtros por tienda y tipo, «Para todos», botón actualizar |
+| Cabecera y navegación | ~8 | marca, enlaces, sección Descuentos en el menú, ícono, data-nav |
+| Portada | ~2 | titular y descripción (también en el HTML inicial) |
+
+## 3. Scripts propios (`public/*.js`)
+
+| Archivo | Líneas | Qué hace | Se reemplaza en |
+|---|---|---|---|
+| `cupones.js` | 6 | Datos de cupones generados desde `config/cupones.json` | Etapa 1 (Cupones) |
+| `categorias.js` | 849 | Toda la sección Descuentos: árbol, filtros, pestañas, tarjetas, rutas `/descuentos/…` | Etapa 2 (Descuentos) |
+| `alertas.js` | 203 | Avisos de Monitoreados, precio objetivo, confirmación al quitar, `__pzIncluir` | Etapa 3 (Monitoreados) |
+| `cuenta.js` | 263 | Inicio de sesión con Google y menú de la cuenta | Etapa 3 |
+| `portada.js` | 622 | Sugerencias, «Dónde se ahorra más hoy», categorías de la portada | Etapa 4 (Comparar) |
+| `resultados.js` | 412 | Animación de resultados, límite de 25, producto elegido, tarjeta fija, botones de capacidad | Etapa 4 |
+| `buscador-nav.js` | 72 | Buscador en la barra superior | Etapa 4 |
+| `rutas.js` | 100 | Una dirección por sección sin recargar | Desaparece: Next.js tiene rutas propias |
+| `errores.js` | 77 | Envía errores del navegador a `/api/client-error` | Etapa 0 (base) |
+
+## 4. API que usa el frontend (todas se mantienen)
+
+| Ruta | Para qué | Nota |
+|---|---|---|
+| `GET /api/search?q=&stream=1` | Resultados que llegan tienda por tienda (NDJSON) | Con `&incluir=tienda:id` desde «Comparar» |
+| `GET /api/search?q=&warm=popular` | Precarga de búsquedas populares | Caché compartida |
+| `GET /api/categorias`, `GET /api/categoria` | Árbol y listado de Descuentos | Ya se usa en este repo (`src/lib/api.ts`) |
+| `GET /api/disponible?ref=` | ¿El producto elegido sigue a la venta? | |
+| `GET /api/portada` | «Dónde se ahorra más hoy» | |
+| `GET/POST /api/products`, `/api/refresh` | Monitoreados (listar, agregar, quitar, actualizar) | Necesita la cookie de la cuenta |
+| `/api/auth/*` | Inicio de sesión con Google | Cookie de sesión: ver «Riesgos» |
+| `GET /api/coupons` | Verificación de cupones | Los datos de cupones están en `cupones.js`: falta una API con los datos |
+| `POST /api/client-error`, `/api/evento` | Registro de errores y eventos | |
+
+## 5. Orden de migración (de menor a mayor riesgo)
+
+0. **Base** (este commit): Next.js + TypeScript, cabecera, rutas iguales al sitio actual, cliente
+   tipado de la API, pruebas y CI. Las secciones no migradas enlazan al sitio actual.
+1. **Cupones**: sección chica y de solo lectura. Falta en el sitio actual una ruta
+   `/api/cupones` que devuelva los datos (hoy están en `cupones.js`).
+2. **Descuentos**: reemplaza `categorias.js` (árbol, filtros, pestañas, tarjetas, «Comparar»).
+3. **Monitoreados y cuenta**: necesita resolver la sesión (ver «Riesgos»).
+4. **Comparar** (portada, buscador y resultados): la parte más grande. Los resultados llegan por
+   streaming; se reescriben los ~40 parches y `resultados.js` como componentes.
+5. **Cambio de dominio**: cuando todo esté probado, el dominio pasa a este proyecto en Vercel. Si
+   algo falla, se devuelve al sitio actual en un minuto.
+
+Cada etapa se compara contra el sitio actual (mismas búsquedas, mismos datos) antes de darla por
+terminada.
+
+## 6. Riesgos y decisiones pendientes
+
+- **Sesión de usuario (Monitoreados, cuenta):** la cookie la emite el dominio del sitio actual.
+  Mientras los dos sitios estén en dominios distintos, el frontend nuevo no ve la sesión. Opciones:
+  que las llamadas pasen por este frontend (`/api` reescrito, mismo dominio) — ya configurado en
+  `next.config.ts` — y revisar el dominio de la cookie y la URL de retorno de Google.
+- **El motor se queda en `preciazo-peru`** hasta terminar el frontend. Mover el motor es una
+  decisión aparte (servicio propio o dentro de este repo).
+- **Seguridad:** mantener Next.js y React al día (avisos de dependencias). Hubo vulnerabilidades
+  graves en componentes de servidor de React/Next.js (CVE-2025-55182).
+- **Plan de Vercel:** Hobby es solo para uso no comercial.
+- **Mientras dura la migración**, las funciones nuevas de interfaz conviene hacerlas aquí y no en
+  el sitio actual, para no hacerlas dos veces. Los arreglos del motor siguen en `preciazo-peru`.
