@@ -50,3 +50,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .grilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .aviso { padding: 14px 16px; border-radius: 12px; background: var(--ap-fill); color: var(--ap-ink-2); }
 .cabecera-cuenta { margin-left: auto; }
+/* Celular: logo y cuenta en una fila; las secciones debajo, en una fila deslizable. */
+@media (max-width: 639px) {
+  .cabecera-in { flex-wrap: wrap; gap: 0 12px; min-height: 0; padding-top: 8px; }
+  .cabecera-in > a { order: 1; }
+  .cabecera-cuenta { order: 2; }
+  .cabecera nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; gap: 16px; overflow-x: auto; padding: 10px 0 10px; scrollbar-width: none; }
+  .cabecera nav::-webkit-scrollbar { display: none; }
+  .cabecera nav a { white-space: nowrap; min-height: 24px; font-size: 0.875rem; }
+}
