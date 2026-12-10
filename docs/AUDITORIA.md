@@ -59,8 +59,10 @@ desajustes con el HTML inicial (#418).
 
 0. **Base** (este commit): Next.js + TypeScript, cabecera, rutas iguales al sitio actual, cliente
    tipado de la API, pruebas y CI. Las secciones no migradas enlazan al sitio actual.
-1. **Cupones**: sección chica y de solo lectura. Falta en el sitio actual una ruta
-   `/api/cupones` que devuelva los datos (hoy están en `cupones.js`).
+1. **Cupones** — ✅ migrado (10 dic): misma lista (38 cupones), filtros por tienda y tipo con
+   cantidades, copiar código, vencimiento y fuente. Usa `/api/cupones` del sitio actual (PR #67 de
+   preciazo-peru); mientras no esté publicada, lee la misma lista de `/cupones.js`. Comparado con
+   el sitio actual en escritorio y móvil.
 2. **Descuentos**: reemplaza `categorias.js` (árbol, filtros, pestañas, tarjetas, «Comparar»).
 3. **Monitoreados y cuenta**: necesita resolver la sesión (ver «Riesgos»).
 4. **Comparar** (portada, buscador y resultados): la parte más grande. Los resultados llegan por

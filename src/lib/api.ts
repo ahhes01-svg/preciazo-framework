@@ -47,4 +47,45 @@ export async function getCategorias(): Promise<Categoria[]> {
   return r.arbol;
 }
 
+// ───────── Cupones ─────────
+export const CuponSchema = z.object({
+  id: z.string(),
+  store: z.string(),
+  title: z.string(),
+  description: z.string().optional().default(''),
+  code: z.string().nullish(),
+  kind: z.enum(['coupon', 'card', 'personal']),
+  benefit: z.string(),
+  conditions: z.string().optional().default(''),
+  sourceUrl: z.string().url(),
+  validFrom: z.string().nullish(),
+  validUntil: z.string().nullish(),
+  verifiedAt: z.string().nullish(),
+});
+export const CuponesSchema = z.object({ actualizado: z.string(), cupones: z.array(CuponSchema) });
+export type Cupon = z.infer<typeof CuponSchema>;
+export type Cupones = z.infer<typeof CuponesSchema>;
+
+const hoyLima = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date());
+
+// Cupones vigentes hoy. Usa /api/cupones; si el sitio actual todavía no la tiene publicada, lee la
+// misma lista del archivo /cupones.js (transición: se puede quitar cuando /api/cupones esté en
+// producción).
+export async function getCupones(): Promise<Cupones> {
+  try {
+    return await getJson('/api/cupones', CuponesSchema, { next: { revalidate: 300 } });
+  } catch (e) {
+    if (!(e instanceof ApiError) || e.status !== 404) throw e;
+  }
+  const res = await fetch(`${LEGADO}/cupones.js`, { next: { revalidate: 300 } });
+  if (!res.ok) throw new ApiError(`/cupones.js respondió ${res.status}`, res.status);
+  const m = /var todos = (\[[\s\S]*?\]);\n/.exec(await res.text());
+  if (!m) throw new ApiError('/cupones.js tiene otra forma');
+  const todos = z.array(CuponSchema.passthrough()).parse(JSON.parse(m[1]));
+  const hoy = hoyLima();
+  const cupones = todos.filter((c) => (!c.validFrom || c.validFrom <= hoy) && (!c.validUntil || c.validUntil >= hoy));
+  const actualizado = cupones.map((c) => c.verifiedAt || '').sort().at(-1) || hoy;
+  return { actualizado, cupones };
+}
+
 export const _test = { getJson };
