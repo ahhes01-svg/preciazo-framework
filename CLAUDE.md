@@ -8,5 +8,7 @@
 - Mantener las mismas rutas que el sitio actual (`/descuentos/<grupo>/<sub>`, `/cupones`, …).
 - Las secciones se migran en el orden de `docs/AUDITORIA.md`; al terminar una, compararla con el
   sitio actual (mismos datos, escritorio y móvil) y actualizar la auditoría.
-- Antes de un PR: `npm run typecheck && npm test && npm run build`.
-- Publicar (unir a `main`) solo con un «sí» explícito del dueño del proyecto.
+- Antes de publicar: `npm run typecheck && npm test && npm run build`.
+- Migración: el dueño autorizó (10 dic 2026) publicar directo en `main`, sin ramas ni PR, una vez
+  que las comprobaciones pasan y la sección se comparó con el sitio actual. Lo que toque
+  preciazo-peru (el sitio en producción) sigue necesitando su «sí» explícito.
