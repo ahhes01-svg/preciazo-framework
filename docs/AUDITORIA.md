@@ -63,7 +63,18 @@ desajustes con el HTML inicial (#418).
    cantidades, copiar código, vencimiento y fuente. Usa `/api/cupones` del sitio actual (PR #67 de
    preciazo-peru); mientras no esté publicada, lee la misma lista de `/cupones.js`. Comparado con
    el sitio actual en escritorio y móvil.
-2. **Descuentos**: reemplaza `categorias.js` (árbol, filtros, pestañas, tarjetas, «Comparar»).
+2. **Descuentos** — ✅ migrado (10 dic): `/descuentos/<grupo>/<sub>` con menú de categorías,
+   pestañas (Bajaron / De las tiendas / Subieron), filtros de descuento, precio, tienda y marca,
+   filtros activos, «Mostrar más», hojas de Categoría y Filtros en celular y la misma tarjeta
+   (según la tienda / según Preciazo, sello de precio más bajo, colores, «También en», Comparar).
+   Misma dirección y mismas reglas que `categorias.js` (incluida la pestaña por defecto desde el
+   17 dic); la lista llega armada desde el servidor. Estilos copiados de `tema-apple.css` con
+   postcss a `src/features/descuentos/descuentos.css`. `/descuentos` y
+   `/descuentos/<grupo>` redirigen como en el sitio actual. Comparado en escritorio y móvil: mismos
+   totales que `/api/categoria` (542; bajaron 93; 50 % 45; + Oechsle 30; + S/ 500–1000 14).
+   Pendiente hasta migrar el comparador: «Comparar» abre el comparador del sitio actual y, por ser
+   otro dominio, no le pasa la tarjeta fija «El que elegiste» (sessionStorage); el producto igual
+   se resalta con `ver`/`verurl`.
 3. **Monitoreados y cuenta**: necesita resolver la sesión (ver «Riesgos»).
 4. **Comparar** (portada, buscador y resultados): la parte más grande. Los resultados llegan por
    streaming; se reescriben los ~40 parches y `resultados.js` como componentes.

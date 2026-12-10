@@ -1,0 +1,108 @@
+'use client';
+
+import type { CSSProperties } from 'react';
+import type { Producto } from '@/lib/api';
+import { LEGADO } from '@/lib/config';
+import { diasMinimo, fecha, fechaDeDetalle, lecturaTarjeta, lista, money, nombreComun } from './formato';
+
+type Etiqueta = NonNullable<Producto['etiqueta']>;
+
+// Tarjeta de producto de Descuentos: mismo marcado y clases que el sitio actual (tema-apple.css).
+export function Tarjeta({ it, vista, entrada }: { it: Producto; vista: string; entrada?: number }) {
+  const { drop, rise, pct, antes, tag } = lecturaTarjeta(it, vista);
+  // El comparador sigue en el sitio actual: va con el nombre común y el producto, para resaltarlo.
+  const comparar = `${LEGADO}/?q=${encodeURIComponent(it.comun || nombreComun(it))}&ver=${encodeURIComponent(it.id)}&verurl=${encodeURIComponent(it.url)}`;
+  const estilo = entrada != null ? ({ '--i': String(Math.min(entrada, 11)) } as CSSProperties) : undefined;
+  const ext = { target: '_blank', rel: 'noopener nofollow' } as const;
+  return (
+    <li className={`pz-cp${entrada != null ? ' pz-in' : ''}`} style={estilo}>
+      <a className="pz-cp-media" href={it.url} {...ext} tabIndex={-1} aria-hidden="true">
+        {it.imagen ? <img src={it.imagen} alt="" loading="lazy" decoding="async" width={300} height={300} /> : null}
+      </a>
+      <div className="pz-cp-body">
+        <p className="pz-cp-store">
+          <img src={`/store-logos/${it.store}.png`} alt="" width={18} height={18} loading="lazy" onError={(e) => { e.currentTarget.hidden = true; }} />
+          {it.tienda}
+        </p>
+        {it.estado ? <p className="pz-cp-estado">{it.estado}</p> : null}
+        <h3 className="pz-cp-name"><a href={it.url} {...ext} title={it.nombre}>{it.corto || it.nombre}</a></h3>
+        <p className="pz-cp-price">
+          <span className="pz-cp-now">{money(it.precio)}</span>
+          {/* Lo nuestro se dice con palabras; el tachado queda para el «antes» de la tienda. */}
+          {!drop && antes && !rise ? (
+            <span className="pz-cp-was">
+              <span className="pz-sr">Antes </span>
+              <s className="pz-nw">{money(antes)}</s>
+              {(it.descuento ?? 0) >= 5 ? (
+                <span className="pz-cp-store-pct" title="Descuento que anuncia la tienda frente a su precio «antes»">−{it.descuento} % según la tienda</span>
+              ) : null}
+            </span>
+          ) : null}
+        </p>
+        {tag ? (tag.tipo === 'minimo' ? <SelloMinimo tag={tag} /> : <LineaEtiqueta tag={tag} />) : null}
+        {drop || rise ? (
+          <p className={`pz-cp-save${rise ? ' is-rise' : ''}`}>
+            {`${drop ? 'Bajó ' : 'Subió '}${money(Math.abs(it.precio - (it.anterior ?? 0)))} (${drop ? '−' : '+'}${pct} %) `}
+            <span className="pz-cp-src">según Preciazo{it.bajoEl ? ` · ${fecha(it.bajoEl)}` : ''}</span>
+            <span className="pz-cp-when"> Antes <span className="pz-nw">{money(it.anterior ?? 0)}</span></span>
+          </p>
+        ) : null}
+        {it.colores && it.colores.length > 1 ? <p className="pz-cp-colors">Colores: {lista(it.colores)}</p> : null}
+        {it.tambien && it.tambien.length ? (
+          <p className="pz-cp-also">
+            También en{' '}
+            {it.tambien.map((t, i) => (
+              <span key={t.url}>
+                {i ? (i === it.tambien!.length - 1 ? ' y ' : ', ') : ''}
+                <a href={t.url} {...ext}>{t.tienda}</a>
+              </span>
+            ))}
+          </p>
+        ) : null}
+        <div className="pz-cp-actions">
+          <a className="pz-cp-go" href={it.url} {...ext} aria-label={`Ver oferta en ${it.tienda}`}>Ver oferta</a>
+          <a className="pz-cp-compare" href={comparar} aria-label="Comparar precios de este producto en todas las tiendas" title="Comparar en todas las tiendas">
+            <IconoComparar />
+            <span className="pz-cp-compare-t">Comparar</span>
+          </a>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+// «Bajó S/ 80 según Preciazo · 8 dic.», «Mismo precio hace 16 días según Preciazo».
+function LineaEtiqueta({ tag }: { tag: Etiqueta }) {
+  const d = fechaDeDetalle(tag.detalle);
+  return (
+    <p className={`pz-cp-save is-${tag.tipo}`} title={tag.detalle || ''}>
+      {tag.texto}{' '}
+      <span className="pz-cp-src">según Preciazo{d ? ` · ${d}` : ''}</span>
+      {tag.detalle ? <span className="pz-sr">. {tag.detalle}</span> : null}
+    </p>
+  );
+}
+
+// «Precio más bajo en N días»: sello propio, con flecha al piso.
+function SelloMinimo({ tag }: { tag: Etiqueta }) {
+  const n = diasMinimo(tag.texto);
+  return (
+    <p className="pz-cp-min" title={tag.detalle || ''}>
+      <span className="pz-cp-min-ico">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M8 2v8" /><path d="m4.5 6.5 3.5 3.5 3.5-3.5" /><path d="M3 14h10" />
+        </svg>
+      </span>
+      <span className="pz-cp-min-txt"><strong>Precio más bajo{n ? ` en ${n} días` : ''}</strong><span>según Preciazo</span></span>
+      {tag.detalle ? <span className="pz-sr">. {tag.detalle}</span> : null}
+    </p>
+  );
+}
+
+function IconoComparar() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" />
+    </svg>
+  );
+}

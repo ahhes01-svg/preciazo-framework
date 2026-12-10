@@ -88,4 +88,50 @@ export async function getCupones(): Promise<Cupones> {
   return { actualizado, cupones };
 }
 
+// ───────── Descuentos: listado de una subcategoría ─────────
+const num = z.number().nullish();
+export const ProductoSchema = z.object({
+  store: z.string(),
+  tienda: z.string(),
+  id: z.string(),
+  nombre: z.string(),
+  marca: z.string().nullish(),
+  imagen: z.string().nullish(),
+  url: z.string(),
+  precio: z.number(),
+  antes: num,
+  descuento: num,
+  anterior: num,
+  bajo: num,
+  bajoEl: z.string().nullish(),
+  subio: num,
+  etiqueta: z.object({ tipo: z.string(), texto: z.string(), detalle: z.string().nullish() }).nullish(),
+  corto: z.string().nullish(),
+  estado: z.string().nullish(),
+  colores: z.array(z.string()).nullish(),
+  tambien: z.array(z.object({ tienda: z.string(), url: z.string() }).passthrough()).nullish(),
+  comun: z.string().nullish(),
+}).passthrough();
+const FacetaSchema = z.object({ id: z.string(), nombre: z.string(), n: z.number() });
+export const ListadoSchema = z.object({
+  cat: z.string(),
+  vista: z.string(),
+  total: z.number(),
+  desde: z.number(),
+  items: z.array(ProductoSchema),
+  facetas: z.object({
+    tiendas: z.array(FacetaSchema),
+    marcas: z.array(FacetaSchema),
+    precio: z.object({ min: z.number(), max: z.number() }),
+  }),
+}).passthrough();
+export type Producto = z.infer<typeof ProductoSchema>;
+export type Listado = z.infer<typeof ListadoSchema>;
+export type Faceta = z.infer<typeof FacetaSchema>;
+
+// `consulta` es la parte después de «?» (ver features/descuentos/estado.ts: aConsulta).
+export function getListado(consulta: string, init?: { signal?: AbortSignal }): Promise<Listado> {
+  return getJson(`/api/categoria?${consulta}`, ListadoSchema, { next: { revalidate: 120 }, signal: init?.signal });
+}
+
 export const _test = { getJson };
