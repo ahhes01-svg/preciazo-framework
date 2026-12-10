@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { ProveedorSesion } from '@/features/cuenta/Sesion';
 
 export const metadata: Metadata = {
   title: { default: 'Preciazo Perú', template: '%s | Preciazo' },
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-PE">
-      <body>{children}</body>
+      <body><ProveedorSesion>{children}</ProveedorSesion></body>
     </html>
   );
 }

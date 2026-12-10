@@ -49,3 +49,4 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .tarjeta { background: var(--ap-surface); border-radius: var(--radius); padding: 20px; }
 .grilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .aviso { padding: 14px 16px; border-radius: 12px; background: var(--ap-fill); color: var(--ap-ink-2); }
+.cabecera-cuenta { margin-left: auto; }

@@ -75,7 +75,19 @@ desajustes con el HTML inicial (#418).
    Pendiente hasta migrar el comparador: «Comparar» abre el comparador del sitio actual y, por ser
    otro dominio, no le pasa la tarjeta fija «El que elegiste» (sessionStorage); el producto igual
    se resalta con `ver`/`verurl`.
-3. **Monitoreados y cuenta**: necesita resolver la sesión (ver «Riesgos»).
+3. **Monitoreados y cuenta** — ✅ migrado (10 dic): lista de la cuenta con resumen, precio objetivo
+   (sugerencias −5/10/15/20 %, quitar), actualizar uno o todos, quitar con confirmación propia,
+   historial con gráfica (30/90/180 días), «más barato en otra tienda» y avisos nuevos desde la
+   última visita. Cuenta en la cabecera (Iniciar sesión / menú con cerrar sesión y eliminar
+   cuenta) y la ventana que pide entrar al abrir Monitoreados o Cupones sin sesión, como hoy.
+   **Sesión:** las cookies (`pz_session`, `pz_uid`) las pone el sitio actual, pero como `/api`
+   pasa por este dominio quedan guardadas aquí; no hace falta compartir cookies entre dominios.
+   Para que Google acepte el inicio de sesión hay que registrar en Google Cloud la dirección de
+   vuelta `https://preciazo-framework.vercel.app/api/auth/google/callback` (y la del dominio
+   final cuando se compre). Diferencias: sin sesión se muestra «Inicia sesión para ver lo que
+   monitoreas» en vez de una lista vacía; el menú de la cuenta no tiene el cambio de tema (este
+   sitio sigue el tema del sistema). Comparado en local contra el sitio actual (mismos datos).
+   Pendiente para cuando se migre el comparador: «Monitorear» y «Agregar enlace».
 4. **Comparar** (portada, buscador y resultados): la parte más grande. Los resultados llegan por
    streaming; se reescriben los ~40 parches y `resultados.js` como componentes.
 5. **Cambio de dominio**: cuando todo esté probado, el dominio pasa a este proyecto en Vercel. Si

@@ -1,17 +1,15 @@
 import type { Metadata } from 'next';
 import { Cabecera } from '@/components/Cabecera';
-import { Pendiente } from '@/components/Pendiente';
+import { Monitoreados } from '@/features/monitoreados/Monitoreados';
 
 export const metadata: Metadata = { title: 'Monitoreados' };
 
+// La lista es de cada cuenta: se pide desde el navegador, con la sesión de la persona.
 export default function Pagina() {
   return (
     <>
       <Cabecera actual="/monitoreados" />
-      <main className="contenedor">
-        <h1 className="titulo">Monitoreados</h1>
-        <Pendiente ruta="/monitoreados" nombre="Monitoreados" />
-      </main>
+      <main className="contenedor"><Monitoreados /></main>
     </>
   );
 }

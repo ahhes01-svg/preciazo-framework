@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Cuenta, EnlaceSeccion } from '@/features/cuenta/Cuenta';
 
 const SECCIONES = [
   { href: '/', texto: 'Comparar' },
@@ -15,10 +16,9 @@ export function Cabecera({ actual }: { actual?: string }) {
           <img src="/nombre.svg" alt="Preciazo" width={110} height={24} />
         </Link>
         <nav aria-label="Secciones">
-          {SECCIONES.map((s) => (
-            <Link key={s.href} href={s.href} aria-current={actual === s.href ? 'page' : undefined}>{s.texto}</Link>
-          ))}
+          {SECCIONES.map((s) => <EnlaceSeccion key={s.href} href={s.href} texto={s.texto} actual={actual === s.href} />)}
         </nav>
+        <div className="cabecera-cuenta"><Cuenta /></div>
       </div>
     </header>
   );

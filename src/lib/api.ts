@@ -134,4 +134,60 @@ export function getListado(consulta: string, init?: { signal?: AbortSignal }): P
   return getJson(`/api/categoria?${consulta}`, ListadoSchema, { next: { revalidate: 120 }, signal: init?.signal });
 }
 
+// ───────── Cuenta (sesión con Google) ─────────
+// Las cookies de sesión las pone el sitio actual; como /api pasa por este mismo dominio, quedan
+// guardadas aquí y viajan solas en cada pedido.
+export const SesionSchema = z.object({
+  enabled: z.boolean(),
+  user: z.object({ name: z.string().nullish(), email: z.string().nullish(), picture: z.string().nullish() }).nullable(),
+});
+export type Sesion = z.infer<typeof SesionSchema>;
+export const getSesion = () => getJson('/api/auth/me', SesionSchema, { cache: 'no-store' });
+
+// ───────── Monitoreados ─────────
+const precio = z.number().nullable().optional().transform((v) => v ?? null);
+export const MonitoreadoSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  url: z.string(),
+  store: z.string().nullish(),
+  storeName: z.string().nullish(),
+  storeLogo: z.string().nullish(),
+  imageUrl: z.string().nullish(),
+  currency: z.string().nullish().transform((v) => v || 'PEN'),
+  currentPrice: precio,
+  previousPrice: precio,
+  targetPrice: precio,
+  historicalMin: precio,
+  status: z.string().nullish(),
+  statusDetail: z.string().nullish(),
+  history: z.array(z.object({ price: z.number(), capturedAt: z.string() }).passthrough()).nullish().transform((v) => v ?? []),
+  checkedAt: z.string().nullish(),
+  updatedAt: z.string().nullish(),
+  cheaper: z.object({ price: z.number(), url: z.string(), store: z.string().nullish(), storeName: z.string().nullish(), storeLogo: z.string().nullish() }).passthrough().nullish(),
+}).passthrough();
+export const AlertaSchema = z.object({ productId: z.string().nullish(), type: z.string().nullish(), createdAt: z.string().nullish() }).passthrough();
+export const MonitoreoSchema = z.object({ products: z.array(MonitoreadoSchema), alerts: z.array(AlertaSchema).nullish().transform((v) => v ?? []) });
+export type Monitoreado = z.infer<typeof MonitoreadoSchema>;
+export type Alerta = z.infer<typeof AlertaSchema>;
+export type Monitoreo = z.infer<typeof MonitoreoSchema>;
+
+// Pedidos que cambian algo: el mensaje de error del servidor se muestra tal cual a la persona.
+async function enviar(path: string, method: string, body?: unknown): Promise<unknown> {
+  let res: Response;
+  try {
+    res = await fetch(path, { method, headers: body === undefined ? undefined : { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+  } catch { throw new ApiError('No hay conexión. Revisa tu internet e intenta de nuevo.'); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError((data as { error?: string }).error || 'No se pudo completar. Intenta de nuevo.', res.status);
+  return data;
+}
+export const getMonitoreo = () => getJson('/api/products', MonitoreoSchema, { cache: 'no-store' });
+// dueOnly: solo los que ya tocaba revisar (al abrir la sección); id: uno solo; {} : todos.
+export const refrescar = (b: { dueOnly?: boolean; id?: string }) => enviar('/api/refresh', 'POST', b) as Promise<{ result?: { status?: string } }>;
+export const quitarMonitoreo = (id: string) => enviar(`/api/products?id=${encodeURIComponent(id)}`, 'DELETE');
+export const cambiarObjetivo = (id: string, targetPrice: number | null) => enviar(`/api/products?id=${encodeURIComponent(id)}`, 'PATCH', { targetPrice });
+export const cerrarSesion = () => enviar('/api/auth/logout', 'POST');
+export const eliminarCuenta = () => enviar('/api/auth/delete', 'POST');
+
 export const _test = { getJson };
