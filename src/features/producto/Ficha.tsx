@@ -158,7 +158,9 @@ export async function Ficha({ q, id, from }: { q: string; id: string | null; fro
                     <span className="pa-fila-t">{o.store}{notas.length ? <span className="pa-gris"> · {notas.join(' · ')}</span> : null}</span>
                     {mejor ? <span className="pa-fila-s is-verde">Mejor precio{mia ? ' · la que elegiste' : ''}</span>
                       : !o.priceVerified ? <span className="pa-fila-s">No comparable: precio en cuotas, con plan o sin variante exacta</span>
-                        : <span className="pa-fila-s">+{money(o.price - (filaMejor?.price ?? o.price))} vs. el mejor{mia ? ' · la que elegiste' : ''}</span>}
+                        : o.price - (filaMejor?.price ?? o.price) < 0.005
+                          ? <span className="pa-fila-s is-verde">Mismo precio que el mejor{mia ? ' · la que elegiste' : ''}</span>
+                          : <span className="pa-fila-s">+{money(o.price - (filaMejor?.price ?? o.price))} vs. el mejor{mia ? ' · la que elegiste' : ''}</span>}
                   </span>
                 </span>
                 <span className="pa-fila-der">

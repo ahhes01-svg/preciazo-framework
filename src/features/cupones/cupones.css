@@ -38,7 +38,7 @@ html.dark .pz-cup-aviso-f { color: #fcd34d; }
 html.dark .pz-cup-aviso-icono { color: #fbbf24; }
 
 /* Filtros */
-.pz-cup-filtros { display: grid; gap: 12px; margin-bottom: 20px; padding: 16px; border: 1px solid var(--ap-line); border-radius: 16px; background: var(--ap-surface); }
+.pz-cup-filtros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 20px; padding: 16px; border: 1px solid var(--ap-line); border-radius: 16px; background: var(--ap-surface); }
 @media (min-width: 640px) { .pz-cup-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pz-cup-campo { display: grid; gap: 8px; }
 .pz-cup-campo > span { font-size: 14px; line-height: 14px; font-weight: 500; color: var(--ap-ink); }
@@ -50,10 +50,10 @@ html.dark .pz-cup-aviso-icono { color: #fbbf24; }
 @media (max-width: 639px) { .pz-cup-campo select { font-size: 16px; } }
 
 /* Tarjetas */
-.pz-cup-grilla { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.pz-cup-grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 @media (min-width: 768px) { .pz-cup-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { .pz-cup-grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.pz-cup-tarjeta { display: flex; flex-direction: column; min-height: 320px; padding: 20px; border: 1px solid var(--ap-line); border-radius: 16px; background: var(--ap-surface); }
+.pz-cup-tarjeta { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; min-height: 320px; padding: 20px; border: 1px solid var(--ap-line); border-radius: 16px; background: var(--ap-surface); }
 .pz-cup-etiquetas { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .pz-cup-tienda { padding: 2px 8px; border: 1px solid var(--ap-line); border-radius: 8px; background: var(--ap-surface); color: var(--ap-ink); font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
 .pz-cup-estados { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
@@ -77,7 +77,8 @@ html.dark .pz-cup-b.is-sin-fuente { background: rgb(44, 44, 46); color: rgb(161,
 .pz-cup-desc { margin: 8px 0 0; font-size: 14px; line-height: 24px; color: var(--ap-ink-2); }
 .pz-cup-codigo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 8px 12px; border: 1px dashed var(--ap-line); border-radius: 16px; background: var(--ap-bg); }
 .pz-cup-codigo p { margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.025em; color: var(--ap-ink-2); }
-.pz-cup-codigo code { font-size: 16px; line-height: 18px; font-weight: 600; color: var(--ap-ink); }
+.pz-cup-codigo > div { min-width: 0; }
+.pz-cup-codigo code { overflow-wrap: anywhere; font-size: 16px; line-height: 18px; font-weight: 600; color: var(--ap-ink); }
 .pz-cup-codigo button {
   display: inline-flex; align-items: center; gap: 6px; flex: none; height: 32px; padding: 0 10px; border: 1px solid transparent; border-radius: 999px;
   background: var(--ap-fill); color: var(--ap-ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;

@@ -181,6 +181,16 @@ y a veces no trae ese producto entre las ofertas exactas. Ahora la búsqueda con
 de la persona que están en el título, y si la ficha no trae el producto elegido se vuelve a pedir
 con la búsqueda original. Resultado: 60 de 60 coinciden.
 
+## 6 sexies. Barrido de errores (11 dic)
+
+- Celulares de 320 px: la cabecera se salía de la pantalla («Entrar» cortado y desplazamiento
+  lateral en todas las páginas). El nombre del logo se achica en su proporción y los botones se
+  juntan. Cupones también desbordaba a 360 px (columnas sin `minmax(0, 1fr)`). Revisado en 320,
+  360, 375 y 414 px: sin desbordes. El enlace del logo tiene 44 px de alto para tocarlo.
+- Ficha: un empate con el mejor precio decía «+S/ 0.00 vs. el mejor»; ahora «Mismo precio que el
+  mejor» (en el actual sigue el «+S/ 0.00»).
+- 180 páginas de Descuentos y 36 fichas revisadas: sin errores ni textos rotos.
+
 ## 6 quater. Rendimiento (11 dic, Lighthouse en celular)
 
 Portada 81–93, Descuentos 68, Cupones 93 (el actual: portada 87, Descuentos 71). Accesibilidad,

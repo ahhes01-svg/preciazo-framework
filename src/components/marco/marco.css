@@ -16,7 +16,7 @@ html.dark .pz-cab { background: rgba(22, 22, 23, 0.72); border-bottom-color: rgb
   border: 0; border-radius: 16px; background: transparent; color: var(--ap-ink); cursor: pointer;
 }
 .pz-cab-menu:hover { background: var(--ap-fill); }
-.pz-cab-logo { display: flex; align-items: center; gap: 10px; flex: none; text-decoration: none; }
+.pz-cab-logo { display: flex; align-items: center; gap: 10px; flex: none; min-height: 44px; text-decoration: none; }
 .pz-cab-icono { width: 40px; height: 40px; border-radius: 10px; }
 .pz-nombre-oscuro { display: none; }
 html.dark .pz-nombre { display: none; }
@@ -152,4 +152,11 @@ html.pz-con-cuenta .pz-tema { display: none; }
 }
 @media (min-width: 1680px) {
   .pz-cab-fila, .pz-cuerpo { max-width: 1760px; }
+}
+
+/* Pantallas muy angostas (320–379 px): el nombre del logo se achica (en su proporción) y los
+   botones de la cabecera se juntan, para que «Entrar» no se salga de la pantalla. */
+@media (max-width: 379px) {
+  .pz-nombre, .pz-nombre-oscuro { width: 88px; height: auto; }
+  .pz-cab-acciones { gap: 4px; }
 }
