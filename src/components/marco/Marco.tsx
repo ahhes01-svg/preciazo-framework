@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Cuenta } from '@/features/cuenta/Cuenta';
 import { useSesion } from '@/features/cuenta/Sesion';
 import { useCalentarPopulares } from '@/features/comparar/precarga';
+import { useAvisosNuevos } from '@/features/monitoreados/avisos';
 import { AgregarEnlace } from '@/features/monitoreados/AgregarEnlace';
 import { BotonTema } from './Tema';
 import { Icono, ICONOS } from './iconos';
@@ -34,6 +35,7 @@ export function Marco({ children }: { children: ReactNode }) {
   const [agregar, setAgregar] = useState(false);
   const { faltaSesion, pedirSesion } = useSesion();
   useCalentarPopulares();
+  const avisos = useAvisosNuevos();
 
   // El cajón se cierra al cambiar de página o con Escape.
   useEffect(() => { setMenu(false); }, [ruta]);
@@ -76,7 +78,7 @@ export function Marco({ children }: { children: ReactNode }) {
         <aside id="main-navigation" className={`pz-lateral${menu ? ' is-abierto' : ''}`}>
           <nav aria-label="Navegación principal">
             {SECCIONES.map((s) => (
-              <EnlaceMenu key={s.id} {...s} actual={actual === s.id} />
+              <EnlaceMenu key={s.id} {...s} actual={actual === s.id} cuenta={s.id === 'monitoreados' ? avisos : 0} />
             ))}
           </nav>
         </aside>
@@ -91,13 +93,14 @@ export function Marco({ children }: { children: ReactNode }) {
 }
 
 // Sin sesión, Monitoreados y Cupones piden entrar con Google (como el sitio actual).
-function EnlaceMenu({ href, id, texto, icono, actual }: { href: string; id: string; texto: string; icono: string; actual: boolean }) {
+function EnlaceMenu({ href, id, texto, icono, actual, cuenta }: { href: string; id: string; texto: string; icono: string; actual: boolean; cuenta: number }) {
   const { faltaSesion, pedirSesion } = useSesion();
   const motivo = id === 'monitoreados' ? 'lista' : id === 'cupones' ? 'cupones' : null;
   return (
     <Link href={href} data-nav={id} aria-current={actual ? 'page' : undefined}
       onClick={(e) => { if (motivo && faltaSesion && !actual) { e.preventDefault(); pedirSesion(motivo); } }}>
       <Icono d={icono} size={18} /><span>{texto}</span>
+      {cuenta > 0 ? <span className="pz-nav-cuenta" aria-label={`${cuenta} ${cuenta === 1 ? 'aviso nuevo' : 'avisos nuevos'}`}>{cuenta}</span> : null}
     </Link>
   );
 }

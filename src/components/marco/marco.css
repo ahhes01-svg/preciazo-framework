@@ -145,3 +145,6 @@ html.pz-con-cuenta .pz-tema { display: none; }
   .pz-footer-meta { align-items: flex-start; text-align: left; }
   .pz-footer-links { justify-content: flex-start; }
 }
+
+/* Número de avisos nuevos junto a «Monitoreados». */
+.pz-nav-cuenta { margin-left: auto; min-width: 24px; padding: 2px 8px; border-radius: 999px; background: var(--ap-blue); color: #fff; font-size: 12px; font-weight: 600; line-height: 16px; text-align: center; font-variant-numeric: tabular-nums; }

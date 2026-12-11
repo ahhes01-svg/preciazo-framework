@@ -52,7 +52,7 @@ desajustes con el HTML inicial (#418).
 | `GET /api/portada` | «Dónde se ahorra más hoy» | |
 | `GET/POST /api/products`, `/api/refresh` | Monitoreados (listar, agregar, quitar, actualizar) | Necesita la cookie de la cuenta |
 | `/api/auth/*` | Inicio de sesión con Google | Cookie de sesión: ver «Riesgos» |
-| `GET /api/coupons` | Verificación de cupones | Los datos de cupones están en `cupones.js`: falta una API con los datos |
+| `GET /api/cupones` | Lista de cupones | Publicada (PR #67 de preciazo-peru) |
 | `POST /api/client-error`, `/api/evento` | Registro de errores y eventos | |
 
 ## 5. Orden de migración (de menor a mayor riesgo)
@@ -72,9 +72,8 @@ desajustes con el HTML inicial (#418).
    postcss a `src/features/descuentos/descuentos.css`. `/descuentos` y
    `/descuentos/<grupo>` redirigen como en el sitio actual. Comparado en escritorio y móvil: mismos
    totales que `/api/categoria` (542; bajaron 93; 50 % 45; + Oechsle 30; + S/ 500–1000 14).
-   Pendiente hasta migrar el comparador: «Comparar» abre el comparador del sitio actual y, por ser
-   otro dominio, no le pasa la tarjeta fija «El que elegiste» (sessionStorage); el producto igual
-   se resalta con `ver`/`verurl`.
+   «Comparar» abre el comparador de este sitio con el producto elegido resaltado y la tarjeta fija
+   «El que elegiste».
 3. **Monitoreados y cuenta** — ✅ migrado (10 dic): lista de la cuenta con resumen, precio objetivo
    (sugerencias −5/10/15/20 %, quitar), actualizar uno o todos, quitar con confirmación propia,
    historial con gráfica (30/90/180 días), «más barato en otra tienda» y avisos nuevos desde la
@@ -84,10 +83,10 @@ desajustes con el HTML inicial (#418).
    pasa por este dominio quedan guardadas aquí; no hace falta compartir cookies entre dominios.
    Para que Google acepte el inicio de sesión hay que registrar en Google Cloud la dirección de
    vuelta `https://preciazo-framework.vercel.app/api/auth/google/callback` (y la del dominio
-   final cuando se compre). Diferencias: sin sesión se muestra «Inicia sesión para ver lo que
-   monitoreas» en vez de una lista vacía; el menú de la cuenta no tiene el cambio de tema (este
-   sitio sigue el tema del sistema). Comparado en local contra el sitio actual (mismos datos).
-   Pendiente para cuando se migre el comparador: «Monitorear» y «Agregar enlace».
+   final cuando se compre). Diferencia: sin sesión se muestra «Inicia sesión para ver lo que
+   monitoreas» en vez de una lista vacía. Comparado en local contra el sitio actual (mismos datos).
+   «Monitorear» y «Agregar enlace» funcionan desde el comparador. El menú muestra el número de
+   avisos nuevos junto a «Monitoreados» (como `alertas.js`) y se limpia al abrir la sección.
 4. **Comparar** — ✅ migrado (10 dic):
    - **Marco del sitio** igual al actual: cabecera (logo, buscador fuera de Comparar, modo oscuro
      con la misma clave `precioalerta:theme`, «Agregar enlace», cuenta), menú lateral (cajón en
@@ -123,6 +122,12 @@ desajustes con el HTML inicial (#418).
      previa al compartir, direcciones viejas (`/producto.html`, `/index.html`, `/privacidad.html`,
      `/terminos.html`) que redirigen a las nuevas, y cabeceras de seguridad básicas. La dirección
      pública se fija con `NEXT_PUBLIC_SITIO` al cambiar de dominio.
+   - **Privacidad y términos** (11 dic): ahora son páginas de este sitio, dentro del marco común
+     (antes se pedían al sitio actual). El texto se copió tal cual y desde ahora se edita en
+     `src/features/legal/textos.ts`. Los términos todavía nombran `preciazo-peru.vercel.app`:
+     cambiarlo cuando se defina el dominio final.
+   - Con esto ya no queda ninguna página que dependa del sitio actual; solo la API (`/api/*`) y
+     los logos de tiendas.
 5. **Cambio de dominio**: cuando todo esté probado, el dominio pasa a este proyecto en Vercel. Si
    algo falla, se devuelve al sitio actual en un minuto.
 

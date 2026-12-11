@@ -41,9 +41,6 @@ const config: NextConfig = {
       fallback: [
         { source: '/store-logos/:path*', destination: `${LEGADO}/store-logos/:path*` },
         { source: '/marca/:path*', destination: `${LEGADO}/marca/:path*` },
-        // Páginas legales (estáticas) del sitio actual.
-        { source: '/privacidad', destination: `${LEGADO}/privacidad` },
-        { source: '/terminos', destination: `${LEGADO}/terminos` },
       ],
     };
   },
