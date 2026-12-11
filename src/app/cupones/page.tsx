@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Cabecera } from '@/components/Cabecera';
 import { Cupones } from '@/features/cupones/Cupones';
 import { getCupones } from '@/lib/api';
 
@@ -13,12 +12,11 @@ export default async function Pagina() {
   try { datos = await getCupones(); } catch { datos = null; }
   return (
     <>
-      <Cabecera actual="/cupones" />
-      <main className="contenedor">
+      <div>
         <h1 className="titulo">Cupones y beneficios</h1>
         <p className="sub">Códigos publicados por las tiendas y los bancos en sus términos oficiales. Revisa las condiciones antes de pagar.</p>
         {datos ? <Cupones cupones={datos.cupones} actualizado={datos.actualizado} /> : <p className="aviso">No se pudieron cargar los cupones. Intenta de nuevo en unos minutos.</p>}
-      </main>
+      </div>
     </>
   );
 }

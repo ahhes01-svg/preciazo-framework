@@ -63,6 +63,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
   }, [avisar]);
 
   const faltaSesion = sesion.cargada && sesion.enabled && !sesion.user;
+  useEffect(() => { document.documentElement.classList.toggle('pz-con-cuenta', !!(sesion.enabled && sesion.user)); }, [sesion.enabled, sesion.user]);
   return (
     <Ctx.Provider value={{ sesion, avisar, pedirSesion: setPedido, faltaSesion }}>
       {children}

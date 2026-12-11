@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { Cabecera } from '@/components/Cabecera';
 import { Descuentos } from '@/features/descuentos/Descuentos';
 import { aConsulta, buscarCat, destinoValido, leerEstado } from '@/features/descuentos/estado';
 import { getCategorias, getListado, type Listado } from '@/lib/api';
@@ -23,11 +22,10 @@ export default async function Subcategoria(props: Props) {
   if (!arbol) {
     return (
       <>
-        <Cabecera actual="/descuentos" />
-        <main className="contenedor">
+        <div>
           <h1 className="titulo">Descuentos</h1>
           <p className="aviso">No se pudieron cargar las categorías. Intenta de nuevo en unos minutos.</p>
-        </main>
+        </div>
       </>
     );
   }
@@ -38,12 +36,11 @@ export default async function Subcategoria(props: Props) {
   try { datos = await getListado(aConsulta(estado)); } catch { datos = null; }
   return (
     <>
-      <Cabecera actual="/descuentos" />
-      <main className="contenedor">
+      <div>
         <h1 className="titulo">Descuentos</h1>
         <p className="sub">En verde, lo que comprobamos. En gris, lo que dice la tienda.</p>
         <Descuentos arbol={arbol} estado={estado} datos={datos} ahora={ahora} />
-      </main>
+      </div>
     </>
   );
 }

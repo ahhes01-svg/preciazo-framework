@@ -88,8 +88,22 @@ desajustes con el HTML inicial (#418).
    monitoreas» en vez de una lista vacía; el menú de la cuenta no tiene el cambio de tema (este
    sitio sigue el tema del sistema). Comparado en local contra el sitio actual (mismos datos).
    Pendiente para cuando se migre el comparador: «Monitorear» y «Agregar enlace».
-4. **Comparar** (portada, buscador y resultados): la parte más grande. Los resultados llegan por
-   streaming; se reescriben los ~40 parches y `resultados.js` como componentes.
+4. **Comparar** — ✅ migrado (10 dic), salvo la página de producto:
+   - **Marco del sitio** igual al actual: cabecera (logo, buscador fuera de Comparar, modo oscuro
+     con la misma clave `precioalerta:theme`, «Agregar enlace», cuenta), menú lateral (cajón en
+     celular; replegado a íconos en Descuentos) y pie.
+   - **Portada**: titular, saludo con sesión, buscador, lo más buscado, carrusel de tiendas, aviso
+     de fechas y «Dónde se ahorra más hoy». El ranking llega armado desde el servidor (antes se
+     calculaba en el navegador).
+   - **Resultados**: búsqueda por partes (`/api/search?stream=1`) con barra de avance, cifras,
+     «Comparar el mismo producto entre tiendas», filtros (tienda, condición, precio, tipo de
+     precio, accesorios), grupos y «Ver N otros», «Mostrar más» de 25 en 25, chips de capacidad,
+     aclaración/interpretación/sugerencias del motor, estados vacíos, Monitorear (con precio
+     objetivo) y producto elegido desde Descuentos (resaltado, la vista baja hasta él o tarjeta
+     fija «El que elegiste»). Comparado con el sitio actual: mismas cifras, mismo orden, mismo
+     «Mostrar más» y grupos en tres búsquedas.
+   - Pendiente: «Detalles» abre todavía `/producto` del sitio actual. No se migró la precarga de
+     búsquedas populares ni la animación de reordenar tarjetas (solo la entrada).
 5. **Cambio de dominio**: cuando todo esté probado, el dominio pasa a este proyecto en Vercel. Si
    algo falla, se devuelve al sitio actual en un minuto.
 
@@ -98,10 +112,8 @@ terminada.
 
 ## 6. Riesgos y decisiones pendientes
 
-- **Sesión de usuario (Monitoreados, cuenta):** la cookie la emite el dominio del sitio actual.
-  Mientras los dos sitios estén en dominios distintos, el frontend nuevo no ve la sesión. Opciones:
-  que las llamadas pasen por este frontend (`/api` reescrito, mismo dominio) — ya configurado en
-  `next.config.ts` — y revisar el dominio de la cookie y la URL de retorno de Google.
+- **Sesión de usuario:** resuelto. `/api` pasa por este dominio, así que las cookies quedan aquí.
+  Falta registrar en Google Cloud la dirección de vuelta de este dominio (y la del final).
 - **El motor se queda en `preciazo-peru`** hasta terminar el frontend. Mover el motor es una
   decisión aparte (servicio propio o dentro de este repo).
 - **Seguridad:** mantener Next.js y React al día (avisos de dependencias). Hubo vulnerabilidades

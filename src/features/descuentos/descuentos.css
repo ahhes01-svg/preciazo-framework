@@ -1,5 +1,5 @@
 /* Estilos de Descuentos copiados de public/tema-apple.css (sitio actual) con
-   scripts de migración; «html.dark» se convirtió a prefers-color-scheme. */
+   scripts de migración. */
 
 .pz-cat-icon svg {
   width: 100%;
@@ -545,21 +545,19 @@ a.pz-cat-btn { display: inline-flex; align-items: center; text-decoration: none;
   @keyframes pz-card-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
   @keyframes pz-sub-in { from { opacity: 0; transform: translate3d(0, -4px, 0); } }
   @keyframes pz-chip-in { from { opacity: 0; transform: scale(0.92); } }
-  @media (prefers-color-scheme: dark) {
-.pz-cat-icon {
+  html.dark .pz-cat-icon {
   color: color-mix(in srgb, var(--tint, #fff) 55%, #fff);
   background: color-mix(in srgb, var(--tint, #888) 26%, transparent);
 }
-.pz-cp-off { color: #000; }
-.pz-cp-tag.is-minimo, .pz-cp-tag.is-bajo { background: rgba(48, 209, 88, .15); color: #7ee2a0; }
-.pz-cp-tag.is-subio { background: rgba(255, 69, 58, .15); color: #ff8a80; }
-.pz-cp-tag.is-igual { background: rgba(255, 159, 10, .15); color: #ffc46b; }
-.pz-cp-off.is-tienda { background: rgba(235, 235, 245, .82); color: #000; }
-.pz-cp-min { background: rgba(48, 209, 88, .15); color: #7ee2a0; }
-.pz-cp-min-ico { background: #30d158; color: #00210c; }
-.pz-cat-list > .pz-cat-views .pz-cat-view[data-k="v-bajaron"][aria-pressed="true"] { color: #7ee2a0; }
-.pz-cat-list > .pz-cat-views .pz-cat-view[data-k="v-subieron"][aria-pressed="true"] { color: #ff8a80; }
-.pz-cp-save.is-rise { color: #ff8a80; }
-.pz-cp-save.is-subio { color: #ff8a80; }
-.pz-cp-save.is-igual { color: #ffc46b; }
-}
+  html.dark .pz-cp-off { color: #000; }
+  html.dark .pz-cp-tag.is-minimo, html.dark .pz-cp-tag.is-bajo { background: rgba(48, 209, 88, .15); color: #7ee2a0; }
+  html.dark .pz-cp-tag.is-subio { background: rgba(255, 69, 58, .15); color: #ff8a80; }
+  html.dark .pz-cp-tag.is-igual { background: rgba(255, 159, 10, .15); color: #ffc46b; }
+  html.dark .pz-cp-off.is-tienda { background: rgba(235, 235, 245, .82); color: #000; }
+  html.dark .pz-cp-min { background: rgba(48, 209, 88, .15); color: #7ee2a0; }
+  html.dark .pz-cp-min-ico { background: #30d158; color: #00210c; }
+  html.dark .pz-cat-list > .pz-cat-views .pz-cat-view[data-k="v-bajaron"][aria-pressed="true"] { color: #7ee2a0; }
+  html.dark .pz-cat-list > .pz-cat-views .pz-cat-view[data-k="v-subieron"][aria-pressed="true"] { color: #ff8a80; }
+  html.dark .pz-cp-save.is-rise { color: #ff8a80; }
+  html.dark .pz-cp-save.is-subio { color: #ff8a80; }
+  html.dark .pz-cp-save.is-igual { color: #ffc46b; }

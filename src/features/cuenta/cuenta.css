@@ -1,5 +1,4 @@
-/* Estilos de la cuenta copiados de public/tema-apple.css (sitio actual); «html.dark» pasó a
-   prefers-color-scheme. */
+/* Estilos de la cuenta copiados de public/tema-apple.css (sitio actual). */
 
 .pz-cuenta {
   position: relative;
@@ -190,7 +189,5 @@
 }
 @keyframes pz-scrim-in { from { opacity: 0; } }
 @keyframes pz-login-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
-@media (prefers-color-scheme: dark) {
-.pz-menu-item.is-danger { color: #ff6961; }
-.pz-toast { background: #f5f5f7; color: #1d1d1f; }
-}
+html.dark .pz-menu-item.is-danger { color: #ff6961; }
+html.dark .pz-toast { background: #f5f5f7; color: #1d1d1f; }

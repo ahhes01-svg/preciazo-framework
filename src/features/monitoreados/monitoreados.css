@@ -1,9 +1,8 @@
 /* Monitoreados. La primera parte es propia (el sitio actual usa clases de Tailwind); la segunda
-   se copió de public/tema-apple.css («html.dark» pasó a prefers-color-scheme). */
+   se copió de public/tema-apple.css. */
 .pz-mon { --pzm-line: color-mix(in srgb, currentColor 10%, transparent); padding-bottom: 48px; }
 .pz-mon-cab { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
-.pz-mon-cab .titulo { margin-top: 32px; }
-.pz-mon-cab .sub { margin: 0; font-size: 0.875rem; }
+.pz-mon-cab .sub { margin: 4px 0 0; }
 @media (min-width: 640px) { .pz-mon-cab { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
 .pz-mon-boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--ap-line);
   border-radius: 999px; background: var(--ap-surface); color: var(--ap-ink); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
@@ -91,7 +90,8 @@
   .pz-mon-dato-v.is-fuerte { font-size: 14px; }
   .pz-mon-fila { column-gap: 4px; }
 }
-@media (prefers-color-scheme: dark) { .pz-mon-cifra-ico.is-acento { background: rgba(48, 209, 88, .15); color: #7ee2a0; } .pz-mon-dato-v.is-good { color: #7ee2a0; } }
+html.dark .pz-mon-cifra-ico.is-acento { background: rgba(48, 209, 88, .15); color: #7ee2a0; }
+html.dark .pz-mon-dato-v.is-good { color: #7ee2a0; }
 
 
 .pz-alerta-tag {
@@ -241,16 +241,28 @@
 }
 @keyframes pz-obj-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pz-obj-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
-@media (prefers-color-scheme: dark) {
-.pz-alerta-tag { background: rgba(48, 209, 88, .16); color: #7ee2a0; }
-.pz-mon-img { background: #1c1c1e; }
-.pz-mon-obj-ok { color: #7ee2a0; }
-.pz-obj-caja { background: #1c1c1e; color: #f5f5f7; }
-.pz-mon-tienda { color: #a1a1a6; }
-.pz-mon-mejor { background: rgba(48, 209, 88, .12); color: #b8f0cc; border-color: rgba(48, 209, 88, .3); }
-.pz-mon-mejor:hover { background: rgba(48, 209, 88, .2); }
-.pz-mon-mejor-ir { color: #7ee2a0; }
-.pz-obj-listo { color: #7ee2a0; }
-.pz-quitar-prod, .pz-quitar-texto { color: #a1a1a6; }
-.pz-obj-peligro { background: #ff453a; color: #fff; }
-}
+html.dark .pz-alerta-tag { background: rgba(48, 209, 88, .16); color: #7ee2a0; }
+html.dark .pz-mon-img { background: #1c1c1e; }
+html.dark .pz-mon-obj-ok { color: #7ee2a0; }
+html.dark .pz-obj-caja { background: #1c1c1e; color: #f5f5f7; }
+html.dark .pz-mon-tienda { color: #a1a1a6; }
+html.dark .pz-mon-mejor { background: rgba(48, 209, 88, .12); color: #b8f0cc; border-color: rgba(48, 209, 88, .3); }
+html.dark .pz-mon-mejor:hover { background: rgba(48, 209, 88, .2); }
+html.dark .pz-mon-mejor-ir { color: #7ee2a0; }
+html.dark .pz-obj-listo { color: #7ee2a0; }
+html.dark .pz-quitar-prod, html.dark .pz-quitar-texto { color: #a1a1a6; }
+html.dark .pz-obj-peligro { background: #ff453a; color: #fff; }
+
+/* «Agregar enlace» */
+.pz-agregar { width: min(488px, 100%); }
+.pz-agregar-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pz-agregar-x { width: 32px; height: 32px; margin: -4px -6px 0 0; border: 0; border-radius: 8px; background: transparent; color: var(--ap-ink-2); font-size: 22px; line-height: 1; cursor: pointer; }
+.pz-agregar-x:hover { background: var(--ap-fill); color: var(--ap-ink); }
+.pz-agregar .pz-obj-label { margin-top: 12px; }
+.pz-agregar .pz-obj-prod { margin-bottom: 4px; }
+.pz-agregar-in { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--ap-line); border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 15px; }
+.pz-agregar-in:focus { outline: none; border-color: var(--ap-blue); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.18); }
+select.pz-agregar-in { appearance: auto; }
+.pz-agregar-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pz-agregar-guardar { width: 100%; min-height: 44px; margin-top: 18px; border: 0; border-radius: 999px; background: var(--ap-blue); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.pz-agregar-guardar:disabled { opacity: .6; cursor: wait; }

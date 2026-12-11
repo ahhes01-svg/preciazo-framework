@@ -1,2 +1,2 @@
-export { Cuenta, EnlaceSeccion } from './Cuenta';
+export { Cuenta } from './Cuenta';
 export { ProveedorSesion, useSesion, urlEntrar, LogoGoogle } from './Sesion';

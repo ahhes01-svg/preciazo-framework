@@ -2,7 +2,6 @@
 
 import type { CSSProperties } from 'react';
 import type { Producto } from '@/lib/api';
-import { LEGADO } from '@/lib/config';
 import { diasMinimo, fecha, fechaDeDetalle, lecturaTarjeta, lista, money, nombreComun } from './formato';
 
 type Etiqueta = NonNullable<Producto['etiqueta']>;
@@ -10,8 +9,8 @@ type Etiqueta = NonNullable<Producto['etiqueta']>;
 // Tarjeta de producto de Descuentos: mismo marcado y clases que el sitio actual (tema-apple.css).
 export function Tarjeta({ it, vista, entrada }: { it: Producto; vista: string; entrada?: number }) {
   const { drop, rise, pct, antes, tag } = lecturaTarjeta(it, vista);
-  // El comparador sigue en el sitio actual: va con el nombre común y el producto, para resaltarlo.
-  const comparar = `${LEGADO}/?q=${encodeURIComponent(it.comun || nombreComun(it))}&ver=${encodeURIComponent(it.id)}&verurl=${encodeURIComponent(it.url)}`;
+  // Al comparador va el nombre común y el producto, para resaltarlo allá.
+  const comparar = `/?q=${encodeURIComponent(it.comun || nombreComun(it))}&ver=${encodeURIComponent(it.id)}&verurl=${encodeURIComponent(it.url)}`;
   const estilo = entrada != null ? ({ '--i': String(Math.min(entrada, 11)) } as CSSProperties) : undefined;
   const ext = { target: '_blank', rel: 'noopener nofollow' } as const;
   return (
@@ -61,7 +60,7 @@ export function Tarjeta({ it, vista, entrada }: { it: Producto; vista: string; e
         ) : null}
         <div className="pz-cp-actions">
           <a className="pz-cp-go" href={it.url} {...ext} aria-label={`Ver oferta en ${it.tienda}`}>Ver oferta</a>
-          <a className="pz-cp-compare" href={comparar} aria-label="Comparar precios de este producto en todas las tiendas" title="Comparar en todas las tiendas">
+          <a className="pz-cp-compare" href={comparar} onClick={() => recordarElegido(it)} aria-label="Comparar precios de este producto en todas las tiendas" title="Comparar en todas las tiendas">
             <IconoComparar />
             <span className="pz-cp-compare-t">Comparar</span>
           </a>
@@ -105,4 +104,12 @@ function IconoComparar() {
       <path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" />
     </svg>
   );
+}
+
+// Datos del producto para el comparador: si la búsqueda no lo trae, se muestra igual arriba.
+function recordarElegido(it: Producto) {
+  try {
+    sessionStorage.setItem('pz-elegido', JSON.stringify({ id: it.id, url: it.url, nombre: it.nombre, tienda: it.tienda,
+      store: it.store, precio: it.precio, antes: it.antes, imagen: it.imagen, at: Date.now() }));
+  } catch { /* sin almacenamiento: el comparador solo no podrá mostrar la tarjeta fija */ }
 }

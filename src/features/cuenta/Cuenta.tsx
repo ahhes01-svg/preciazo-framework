@@ -1,14 +1,16 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { cerrarSesion, eliminarCuenta } from '@/lib/api';
+import { Icono, ICONOS } from '@/components/marco/iconos';
+import { useTema } from '@/components/marco/Tema';
 import { LogoGoogle, urlEntrar, useSesion } from './Sesion';
 
 // Cabecera: «Iniciar sesión» con Google o el menú de la cuenta (cerrar sesión, eliminar cuenta).
 export function Cuenta() {
   const { sesion, avisar } = useSesion();
   const [abierto, setAbierto] = useState(false);
+  const { oscuro, cambiar } = useTema();
   const [href, setHref] = useState('/api/auth/google');
   const raiz = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
@@ -60,23 +62,13 @@ export function Cuenta() {
           {u.email ? <p className="pz-menu-email">{u.email}</p> : null}
         </div>
         <p className="pz-menu-note">Tus productos monitoreados se guardan en tu cuenta y los ves en cualquier dispositivo.</p>
+        <button type="button" role="menuitem" className="pz-menu-item pz-menu-tema" onClick={cambiar}>
+          <Icono d={oscuro ? ICONOS.sol : ICONOS.luna} size={18} /><span>{oscuro ? 'Modo claro' : 'Modo oscuro'}</span>
+        </button>
         <div className="pz-menu-sep" role="separator" />
         <button type="button" role="menuitem" className="pz-menu-item" onClick={salir}>Cerrar sesión</button>
         <button type="button" role="menuitem" className="pz-menu-item is-danger" onClick={eliminar}>Eliminar mi cuenta</button>
       </div>
     </div>
-  );
-}
-
-// Enlaces del menú principal. Sin sesión, Monitoreados y Cupones piden entrar con Google
-// (como el sitio actual); al volver, la persona queda en la misma página.
-export function EnlaceSeccion({ href, texto, actual }: { href: string; texto: string; actual: boolean }) {
-  const { faltaSesion, pedirSesion } = useSesion();
-  const motivo = href === '/monitoreados' ? 'lista' : href === '/cupones' ? 'cupones' : null;
-  return (
-    <Link href={href} aria-current={actual ? 'page' : undefined}
-      onClick={(e) => { if (motivo && faltaSesion && !actual) { e.preventDefault(); pedirSesion(motivo); } }}>
-      {texto}
-    </Link>
   );
 }

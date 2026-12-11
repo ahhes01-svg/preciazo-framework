@@ -134,6 +134,61 @@ export function getListado(consulta: string, init?: { signal?: AbortSignal }): P
   return getJson(`/api/categoria?${consulta}`, ListadoSchema, { next: { revalidate: 120 }, signal: init?.signal });
 }
 
+// ───────── Comparar: resultados de búsqueda ─────────
+const txt = z.string().nullish();
+const nro = z.number().nullish();
+export const ResultadoSchema = z.object({
+  id: z.string(), title: z.string(), url: z.string(), store: z.string(), storeId: z.string(),
+  price: z.number(), standardPrice: nro, cardPrice: nro, cardLabel: txt, listPrice: nro, currency: txt, imageUrl: txt,
+  kind: txt, tier: txt, tierLabel: txt, tierRank: nro, groupRank: nro, groupKey: txt, groupLabel: txt,
+  matchScore: nro, matchVerified: z.boolean().nullish(), matchLabel: txt, priceVerified: z.boolean().nullish(),
+  available: z.boolean().nullish(), condition: txt, brand: txt, engine: z.union([z.string(), z.boolean()]).nullish(),
+  operatorName: txt, operatorEvidence: txt, unlocked: z.boolean().nullish(), channel: txt, conditions: z.array(z.string()).nullish(),
+  purchaseMode: txt, purchaseModeLabel: txt, priceContextLabel: txt, planPrice: z.unknown().optional(), priceOutlier: z.unknown().optional(),
+  compatibility: txt, detailQuery: txt, variant: txt, source: txt,
+}).passthrough();
+export type Resultado = z.infer<typeof ResultadoSchema>;
+// Lista de resultados validada uno por uno: un resultado con otra forma se deja fuera en vez de
+// tumbar toda la búsqueda.
+const ListaResultados = z.array(z.unknown()).transform((l) => l.flatMap((x) => { const r = ResultadoSchema.safeParse(x); return r.success ? [r.data] : []; }));
+const OpcionSchema = z.object({ label: z.string(), query: z.string(), count: z.number().nullish() }).passthrough();
+export const MotorSchema = z.object({
+  clarify: z.object({ question: z.string(), original: z.string(), options: z.array(OpcionSchema) }).passthrough().nullish(),
+  interpretation: z.object({ original: z.string(), label: z.string() }).passthrough().nullish(),
+  note: txt,
+  suggestions: z.array(z.string()).nullish(),
+}).passthrough();
+export const BusquedaSchema = z.object({
+  results: ListaResultados.nullish(),
+  interpretedQuery: txt,
+  fetchedAt: txt,
+  summary: z.object({ storesResponded: nro, storesQueried: nro }).passthrough().nullish(),
+  checks: z.array(z.object({ id: z.string(), status: txt }).passthrough()).nullish(),
+  engine: MotorSchema.nullish(),
+}).passthrough();
+export type Busqueda = z.infer<typeof BusquedaSchema>;
+export type Motor = z.infer<typeof MotorSchema>;
+// Cada línea de /api/search?stream=1 es una tienda que respondió ({check, products, …}), el final
+// ({type: 'complete', data}) o un error ({type: 'error', error}).
+export const ProgresoSchema = z.object({
+  check: z.object({ id: z.string(), status: txt }).passthrough(),
+  products: ListaResultados,
+  completed: z.number(), total: z.number(), interpretedQuery: txt,
+}).passthrough();
+
+// ───────── Portada: «Dónde se ahorra más hoy» ─────────
+export const OfertaPortadaSchema = z.object({
+  kind: z.string().nullish(), tier: z.string().nullish(), priceVerified: z.boolean().nullish(),
+  price: z.number().nullish(), storeId: z.string().nullish(), store: z.string().nullish(), imageUrl: z.string().nullish(),
+}).passthrough();
+export const PortadaSchema = z.object({
+  items: z.array(z.object({ q: z.string(), results: z.array(OfertaPortadaSchema).nullish() }).passthrough()),
+  generated: z.union([z.string(), z.number()]).nullish(),
+}).passthrough();
+export type OfertaPortada = z.infer<typeof OfertaPortadaSchema>;
+export const getPortada = (qs: string[]) =>
+  getJson(`/api/portada?${qs.map((q) => `q=${encodeURIComponent(q)}`).join('&')}`, PortadaSchema, { next: { revalidate: 600 } });
+
 // ───────── Cuenta (sesión con Google) ─────────
 // Las cookies de sesión las pone el sitio actual; como /api pasa por este mismo dominio, quedan
 // guardadas aquí y viajan solas en cada pedido.
@@ -187,6 +242,8 @@ export const getMonitoreo = () => getJson('/api/products', MonitoreoSchema, { ca
 export const refrescar = (b: { dueOnly?: boolean; id?: string }) => enviar('/api/refresh', 'POST', b) as Promise<{ result?: { status?: string } }>;
 export const quitarMonitoreo = (id: string) => enviar(`/api/products?id=${encodeURIComponent(id)}`, 'DELETE');
 export const cambiarObjetivo = (id: string, targetPrice: number | null) => enviar(`/api/products?id=${encodeURIComponent(id)}`, 'PATCH', { targetPrice });
+export const agregarMonitoreo = (b: Record<string, unknown>) =>
+  enviar('/api/products', 'POST', b).then((d) => z.object({ product: MonitoreadoSchema.nullish(), duplicate: z.boolean().optional() }).passthrough().parse(d));
 export const cerrarSesion = () => enviar('/api/auth/logout', 'POST');
 export const eliminarCuenta = () => enviar('/api/auth/delete', 'POST');
 

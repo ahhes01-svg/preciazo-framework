@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Cabecera } from '@/components/Cabecera';
 import { Monitoreados } from '@/features/monitoreados/Monitoreados';
 
 export const metadata: Metadata = { title: 'Monitoreados' };
@@ -8,8 +7,7 @@ export const metadata: Metadata = { title: 'Monitoreados' };
 export default function Pagina() {
   return (
     <>
-      <Cabecera actual="/monitoreados" />
-      <main className="contenedor"><Monitoreados /></main>
+      <div><Monitoreados /></div>
     </>
   );
 }

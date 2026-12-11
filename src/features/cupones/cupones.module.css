@@ -2,7 +2,7 @@
 .aviso strong { display: block; margin-bottom: 4px; }
 .aviso p { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
 .aviso .fecha { margin-top: 4px; font-size: 0.8125rem; font-weight: 600; }
-@media (prefers-color-scheme: dark) { .aviso { background: #2a2416; border-color: #4a3c17; color: #f1d58a; } }
+:global(html.dark) .aviso { background: #2a2416; border-color: #4a3c17; color: #f1d58a; }
 
 .filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--ap-surface); margin-bottom: 10px; }
 .filtros label { display: grid; gap: 6px; font-size: 0.875rem; font-weight: 600; }
