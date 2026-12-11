@@ -81,13 +81,13 @@ function Destacada({ d, s }: { d: Destacado; s: Resumen }) {
 
 function Tarjeta({ d, s, n }: { d: Destacado; s: Resumen; n: number }) {
   return (
-    <a className="pz-deal" href={urlBusqueda(d.q)} aria-label={`${nombreCompleto(d)}: ahorras ${soles(s.saving)}, desde ${soles(s.best.price)} en ${s.best.store}`}>
+    <a className="pz-deal" href={urlBusqueda(d.q)}>
       <span className="pz-deal-num" aria-hidden="true">{n + 1}</span>
       <div className="pz-deal-media">{s.image ? <img src={s.image} alt="" loading="lazy" decoding="async" width={320} height={320} /> : null}</div>
-      <span className="pz-deal-pill" aria-hidden="true">Ahorras {soles(s.saving)} · −{pctAhorro(s)}%</span>
-      <span className="pz-deal-name" aria-hidden="true">{nombreCompleto(d)}</span>
-      <span className="pz-deal-price" aria-hidden="true"><strong>{soles(s.best.price)}</strong> en {s.best.store}</span>
-      <span className="pz-deal-meta" aria-hidden="true">{s.stores} tiendas comparadas</span>
+      <span className="pz-deal-pill">Ahorras {soles(s.saving)} · −{pctAhorro(s)}%</span>
+      <span className="pz-deal-name">{nombreCompleto(d)}</span>
+      <span className="pz-deal-price"><strong>{soles(s.best.price)}</strong> en {s.best.store}</span>
+      <span className="pz-deal-meta">{s.stores} tiendas comparadas</span>
     </a>
   );
 }

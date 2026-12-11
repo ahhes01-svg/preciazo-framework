@@ -1,13 +1,13 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { agregarMonitoreo, BusquedaSchema, ProgresoSchema, type Busqueda, type Monitoreado, type Resultado } from '@/lib/api';
 import { useSesion } from '@/features/cuenta/Sesion';
 import { Objetivo } from '@/features/monitoreados/Objetivo';
 import { Icono, ICONOS } from '@/components/marco/iconos';
 import {
-  capacidades, comparaciones, esElegido, esUsado, filtrar, filtrosActivos, FILTROS_INICIALES, mejor, ordenLista, parcial, precioSegun,
+  capacidades, comparaciones, esElegido, esUsado, filtrar, textoUsado, filtrosActivos, FILTROS_INICIALES, mejor, ordenLista, parcial, precioSegun,
   rutaNormal, sinRepetidos, soles, type Filtros, normalizar } from './logica';
 import { Tarjeta } from './Tarjeta';
 import { LogoTienda } from './LogoTienda';
@@ -36,7 +36,9 @@ export function Resultados({ q }: { q: string }) {
   const [mensaje, setMensaje] = useState('Consultando tiendas…');
   const [progreso, setProgreso] = useState<{ hechas: number; total: number } | null>(null);
   const [titulo, setTitulo] = useState(q);
-  const [f, setF] = useState<Filtros>(FILTROS_INICIALES);
+  // Si la búsqueda pide reacondicionados, los filtros parten mostrándolos.
+  const inicial = useMemo<Filtros>(() => (textoUsado(q) ? { ...FILTROS_INICIALES, condicion: 'refurbished' } : FILTROS_INICIALES), [q]);
+  const [f, setF] = useState<Filtros>(inicial);
   const [otros, setOtros] = useState(false);
   const [limite, setLimite] = useState(PASO);
   const [panel, setPanel] = useState(false);
@@ -139,6 +141,15 @@ export function Resultados({ q }: { q: string }) {
   const tiendas = useMemo(() => [...new Map(items.map((r) => [r.storeId, r.store])).entries()] as [string, string][], [items]);
   const nAccesorios = useMemo(() => items.filter((r) => r.kind === 'accessory').length, [items]);
   const lista = useMemo(() => filtrar(items, f), [items, f]);
+  // Si no hay ese producto nuevo en ninguna tienda pero sí reacondicionados, se pasa directo a
+  // ellos (antes quedaba «0 productos · Sin precio» y había que tocar la sugerencia). La
+  // dirección cambia a la búsqueda «… reacondicionado», así el título dice lo que se muestra.
+  const router = useRouter();
+  useEffect(() => {
+    if (estado !== 'no-results' || sp.get('ver') || textoUsado(q)) return;
+    const sug = resumen?.engine?.suggestions?.find((s) => / (reacondicionado|seminuevo)$/.test(s));
+    if (sug) router.replace(`/?q=${encodeURIComponent(sug)}`, { scroll: false });
+  }, [estado, resumen, q, sp, router]);
   // Si el producto elegido en Descuentos es reacondicionado, los filtros parten mostrando los
   // reacondicionados (si no, quedaba oculto por «Solo nuevos» y aparecía el aviso «No encontramos
   // … nuevo»). Se hace una sola vez: después manda la persona.
@@ -156,7 +167,7 @@ export function Resultados({ q }: { q: string }) {
   const ahorro = grupos.find((g) => g.saving > 0) ?? null;
   const activos = filtrosActivos(f, tiendas);
   useReordenar(lista);
-  const limpiar = () => setF(FILTROS_INICIALES);
+  const limpiar = () => setF(inicial);
   useEffect(() => { setLimite(PASO); setOtros(false); }, [q]);
 
   const monitorear = useCallback(async (r: Resultado) => {

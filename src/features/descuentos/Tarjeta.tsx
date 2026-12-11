@@ -8,7 +8,7 @@ import { textoUsado } from '@/features/comparar/logica';
 type Etiqueta = NonNullable<Producto['etiqueta']>;
 
 // Tarjeta de producto de Descuentos: mismo marcado y clases que el sitio actual (tema-apple.css).
-export function Tarjeta({ it, vista, entrada, revisado, hoy }: { it: Producto; vista: string; entrada?: number; revisado?: string | null; hoy?: string }) {
+export function Tarjeta({ it, vista, entrada, revisado, hoy, prioridad = 0 }: { it: Producto; vista: string; entrada?: number; revisado?: string | null; hoy?: string; prioridad?: 0 | 1 | 2 }) {
   const { drop, rise, pct, antes, tag } = lecturaTarjeta(it, vista);
   const cambio = it.bajoEl ? cuando(fecha(it.bajoEl), revisado, hoy) : null;
   // Al comparador va el nombre común y el producto, para resaltarlo allá.
@@ -22,7 +22,8 @@ export function Tarjeta({ it, vista, entrada, revisado, hoy }: { it: Producto; v
   return (
     <li className={`pz-cp${entrada != null ? ' pz-in' : ''}`} style={estilo}>
       <a className="pz-cp-media" href={it.url} {...ext} tabIndex={-1} aria-hidden="true">
-        {it.imagen ? <img src={it.imagen} alt="" loading="lazy" decoding="async" width={300} height={300} /> : null}
+        {/* Las primeras fotos se piden de inmediato (son lo primero que se ve: «LCP»); el resto, al acercarse. */}
+        {it.imagen ? <img src={it.imagen} alt="" loading={prioridad ? 'eager' : 'lazy'} fetchPriority={prioridad === 2 ? 'high' : undefined} decoding="async" width={300} height={300} /> : null}
       </a>
       <div className="pz-cp-body">
         <p className="pz-cp-store">

@@ -169,7 +169,15 @@ busca el nuevo, no compara los usados y el elegido queda oculto («No encontramo
 «aunque su buscador no lo muestra»). Aquí el enlace agrega «reacondicionado», el filtro parte en
 «Reacondicionados» si el elegido lo es, y no se muestran esas explicaciones: el aviso «No
 encontramos … nuevo» se omite (queda la sugerencia «Ver ofertas: …») y la tarjeta fija dice solo
-«Disponible en <tienda> a S/ …».
+«Disponible en <tienda> a S/ …». Si alguien busca a mano un modelo que solo existe reacondicionado,
+se pasa directo a «… reacondicionado» con el filtro en «Reacondicionados» (antes: «0 productos»).
+
+## 6 quater. Rendimiento (11 dic, Lighthouse en celular)
+
+Portada 81–93, Descuentos 68, Cupones 93 (el actual: portada 87, Descuentos 71). Accesibilidad,
+buenas prácticas y SEO: 100. Ajustes: en Descuentos las 6 primeras fotos se piden de inmediato
+(las 2 primeras con prioridad alta; la foto principal estaba en carga diferida) y las tarjetas de
+ahorro de la portada usan su texto visible como nombre accesible.
 
 ## 6 bis. Accesibilidad (11 dic)
 

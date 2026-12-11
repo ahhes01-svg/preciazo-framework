@@ -155,7 +155,7 @@ function Productos({ e, datos, ir, animar, revisado, hoy }: { e: Estado; datos: 
   return (
     <>
       <ul className="pz-cat-grid" aria-label="Productos" ref={lista}>
-        {items.slice(0, mostrados).map((it, i) => <Tarjeta key={it.id} it={it} vista={e.vista} revisado={revisado} hoy={hoy} entrada={desde >= 0 && i >= desde ? i - desde : undefined} />)}
+        {items.slice(0, mostrados).map((it, i) => <Tarjeta key={it.id} it={it} vista={e.vista} revisado={revisado} hoy={hoy} prioridad={i < 2 ? 2 : i < 6 ? 1 : 0} entrada={desde >= 0 && i >= desde ? i - desde : undefined} />)}
       </ul>
       {mostrados < total ? (
         <div className="pz-mas">
