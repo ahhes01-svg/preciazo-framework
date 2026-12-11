@@ -157,6 +157,7 @@ html.pz-con-cuenta .pz-tema { display: none; }
 /* Pantallas muy angostas (320–379 px): el nombre del logo se achica (en su proporción) y los
    botones de la cabecera se juntan, para que «Entrar» no se salga de la pantalla. */
 @media (max-width: 379px) {
-  .pz-nombre, .pz-nombre-oscuro { width: 88px; height: auto; }
+  .pz-nombre, .pz-nombre-oscuro { width: 84px; height: auto; }
   .pz-cab-acciones { gap: 4px; }
+  .pz-cab-acciones .pz-login { padding: 0 10px 0 8px; gap: 6px; }
 }
