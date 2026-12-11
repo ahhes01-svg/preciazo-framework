@@ -4,7 +4,33 @@ import type { NextConfig } from 'next';
 // mientras dura la migración; las rutas que todavía no existen aquí se sirven desde allá.
 const LEGADO = process.env.PRECIAZO_API_ORIGIN || 'https://preciazo-peru.vercel.app';
 
+// Cabeceras de seguridad básicas para todas las páginas.
+const SEGURIDAD = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+];
+
 const config: NextConfig = {
+  poweredByHeader: false,
+  // Direcciones viejas del sitio actual (enlaces guardados o compartidos) → las de ahora.
+  async redirects() {
+    return [
+      { source: '/index.html', destination: '/', permanent: true },
+      { source: '/producto.html', destination: '/producto', permanent: true },
+      { source: '/privacidad.html', destination: '/privacidad', permanent: true },
+      { source: '/terminos.html', destination: '/terminos', permanent: true },
+      { source: '/404.html', destination: '/', permanent: false },
+    ];
+  },
+  async headers() {
+    return [
+      { source: '/:path*', headers: SEGURIDAD },
+      // Íconos y logos cambian muy poco.
+      { source: '/marca/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
+    ];
+  },
   async rewrites() {
     return {
       // La API siempre viene del sitio actual (mismo origen para el navegador: sin CORS).

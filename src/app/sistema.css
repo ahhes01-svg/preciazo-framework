@@ -1,0 +1,14 @@
+/* Páginas de sistema: no encontrada y error. */
+.pz-sistema { max-width: 560px; margin: 0 auto; padding: 56px 20px 72px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.pz-sistema .sub { color: var(--ap-ink-2); line-height: 1.5; margin: 0; }
+.pz-sistema .titulo { margin: 0; }
+.pz-sistema-codigo { margin: 0; font-size: .8125rem; font-weight: 600; color: var(--ap-ink-2); }
+.pz-sistema-buscar { display: flex; gap: 8px; width: 100%; margin-top: 8px; }
+.pz-sistema-buscar input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ap-line); background: var(--ap-surface); color: inherit; font: inherit; font-size: 16px; }
+.pz-sistema-acciones { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.pz-sistema-btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--ap-blue); color: #fff; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.pz-sistema-btn:hover { filter: brightness(1.08); }
+.pz-sistema-btn:focus-visible, .pz-sistema-link:focus-visible, .pz-sistema-buscar input:focus-visible { outline: 3px solid color-mix(in srgb, var(--ap-blue) 45%, transparent); outline-offset: 2px; }
+.pz-sistema-link { color: var(--ap-blue-text); font-weight: 500; text-decoration: none; padding: 10px 4px; }
+.pz-sistema-link:hover { text-decoration: underline; }
+@media (max-width: 480px) { .pz-sistema-buscar { flex-direction: column; } }

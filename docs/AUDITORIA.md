@@ -116,6 +116,13 @@ desajustes con el HTML inicial (#418).
      3 de alta demanda y 5 que rotan), las 3 últimas de la persona y 2 que monitorea, de a 2 (valen
      3 h). Nada con ahorro de datos ni en 2G/3G. Mismas claves de `localStorage`.
    - Con esto el comparador queda completo.
+   - **Listo para el cambio de dominio** (10 dic): página «No encontramos esta página» (como
+     `404.html`), pantalla de error con un reintento automático, reporte de errores del navegador
+     a `/api/client-error` (máx. 6 por página, como `errores.js`), `robots.txt` y `sitemap.xml`
+     (las mismas 63 direcciones; las categorías salen del árbol de Descuentos), íconos y vista
+     previa al compartir, direcciones viejas (`/producto.html`, `/index.html`, `/privacidad.html`,
+     `/terminos.html`) que redirigen a las nuevas, y cabeceras de seguridad básicas. La dirección
+     pública se fija con `NEXT_PUBLIC_SITIO` al cambiar de dominio.
 5. **Cambio de dominio**: cuando todo esté probado, el dominio pasa a este proyecto en Vercel. Si
    algo falla, se devuelve al sitio actual en un minuto.
 
