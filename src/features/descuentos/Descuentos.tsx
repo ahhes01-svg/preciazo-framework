@@ -16,7 +16,7 @@ type Ir = (next: Partial<Estado>) => void;
 
 // Sección Descuentos: menú de categorías, filtros y listado. Todo el estado vive en la dirección;
 // cada cambio pide la página al servidor y, mientras llega, lo anterior queda atenuado.
-export function Descuentos({ arbol, estado, datos, ahora, revisado }: { arbol: Categoria[]; estado: Estado; datos: Listado | null; ahora: number; revisado: string | null }) {
+export function Descuentos({ arbol, estado, datos, ahora, revisado, cargando = false }: { arbol: Categoria[]; estado: Estado; datos: Listado | null; ahora: number; revisado: string | null; cargando?: boolean }) {
   const router = useRouter();
   const [pendiente, iniciar] = useTransition();
   const [e, setE] = useOptimistic(estado);
@@ -59,7 +59,7 @@ export function Descuentos({ arbol, estado, datos, ahora, revisado }: { arbol: C
           <BarraMovil e={e} nombre={found.sub.nombre} arbol={arbol} datos={datos} ir={ir} precargar={precargar} />
           <ChipsActivos e={e} datos={datos} ir={ir} />
           {pendiente ? <div className="pz-cat-progress" role="status" aria-label="Cargando productos" /> : null}
-          {!datos ? (
+          {cargando ? <Esqueleto /> : !datos ? (
             <div className="pz-cat-empty" role="alert">
               <p>No se pudieron cargar los productos. Revisa tu conexión e inténtalo otra vez.</p>
               <button type="button" className="pz-cat-btn" onClick={() => iniciar(() => router.refresh())}>Reintentar</button>
@@ -70,6 +70,20 @@ export function Descuentos({ arbol, estado, datos, ahora, revisado }: { arbol: C
         </div>
       </div>
     </div>
+  );
+}
+
+// Silueta de las tarjetas mientras llega la lista (como el sitio actual).
+function Esqueleto() {
+  return (
+    <>
+      <p className="pz-sr" role="status">Cargando productos…</p>
+      <ul className="pz-cat-grid" aria-hidden="true">
+        {Array.from({ length: 8 }, (_, i) => (
+          <li key={i} className="pz-cp is-skeleton"><div className="pz-cp-media" /><div className="pz-cp-body"><span className="pz-sk-line" /><span className="pz-sk-line is-short" /></div></li>
+        ))}
+      </ul>
+    </>
   );
 }
 

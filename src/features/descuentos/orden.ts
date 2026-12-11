@@ -24,15 +24,21 @@ export function ordenarPorDia(items: Producto[]): Producto[] {
 
 export const ordenaPorDia = (e: Estado) => e.vista === 'bajaron' && e.orden === 'descuento';
 
+// Las primeras páginas se piden a la vez (sin esperar a saber el total): casi todas las listas
+// caben en ellas y así la espera es la de una sola consulta. Solo si hay más se piden las demás.
+const DE_UNA = 3;
+
 export async function listadoDescuentos(e: Estado): Promise<Listado> {
   if (!ordenaPorDia(e)) return getListado(aConsulta(e));
-  const primera = await getListado(aConsulta(e, 0, POR_PAGINA));
+  const pagina = (k: number) => getListado(aConsulta(e, k * POR_PAGINA, POR_PAGINA));
+  const [primera, ...otras] = await Promise.all(
+    Array.from({ length: DE_UNA }, (_, k) => (k === 0 ? pagina(0) : pagina(k).catch(() => null))),
+  ) as [Listado, ...(Listado | null)[]];
   const hasta = Math.min(primera.total, TOPE);
-  const resto = await Promise.all(
-    Array.from({ length: Math.max(0, Math.ceil(hasta / POR_PAGINA) - 1) }, (_, k) =>
-      getListado(aConsulta(e, (k + 1) * POR_PAGINA, POR_PAGINA)).then((d) => d.items).catch(() => [] as Producto[])),
-  );
+  const faltan = Math.max(0, Math.ceil(hasta / POR_PAGINA) - DE_UNA);
+  const resto = await Promise.all(Array.from({ length: faltan }, (_, k) => pagina(DE_UNA + k).catch(() => null)));
   const vistos = new Set<string>();
-  const todos = [...primera.items, ...resto.flat()].filter((it) => (vistos.has(it.id) ? false : (vistos.add(it.id), true)));
+  const todos = [primera, ...otras, ...resto].flatMap((d) => d?.items ?? [])
+    .filter((it) => (vistos.has(it.id) ? false : (vistos.add(it.id), true)));
   return { ...primera, desde: 0, items: ordenarPorDia(todos) };
 }

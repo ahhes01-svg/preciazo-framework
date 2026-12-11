@@ -73,7 +73,8 @@ desajustes con el HTML inicial (#418).
    Cambios pedidos por el dueño (11 dic): «Bajaron de precio» muestra primero lo que bajó en el
    último recorrido, luego lo del día anterior, etc. (dentro de cada día, el orden del sitio
    actual; la lista se pide entera —hasta 300— y se ordena aquí, porque la API no ordena por
-   fecha). La fecha de la tarjeta es corta: «hoy» o «desde el 9 dic.» (sigue igual desde entonces;
+   fecha; las 3 primeras páginas se piden a la vez y la página se ve al instante con la silueta de
+   las tarjetas mientras llega la lista). La fecha de la tarjeta es corta: «hoy» o «desde el 9 dic.» (sigue igual desde entonces;
    el detalle va al pasar el mouse y para lectores de pantalla). «Comparar» muestra su texto solo
    si la tarjeta tiene ancho (antes se cortaba entre 1024 y 1300 px, también en el actual).
    Misma dirección y mismas reglas que `categorias.js` (incluida la pestaña por defecto desde el
