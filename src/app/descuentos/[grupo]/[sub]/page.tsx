@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { Descuentos } from '@/features/descuentos/Descuentos';
 import { aConsulta, buscarCat, destinoValido, leerEstado } from '@/features/descuentos/estado';
-import { getCategorias, getListado, type Listado } from '@/lib/api';
+import { getCategorias, getListado, getRevisado, type Listado } from '@/lib/api';
 
 type Props = PageProps<'/descuentos/[grupo]/[sub]'>;
 
@@ -32,14 +32,16 @@ export default async function Subcategoria(props: Props) {
   const cat = destinoValido(arbol, grupo, sub);
   if (cat !== `${grupo}/${sub}`) redirect(`/descuentos/${cat}`);
   const estado = leerEstado(cat, sp, ahora);
-  let datos: Listado | null;
-  try { datos = await getListado(aConsulta(estado)); } catch { datos = null; }
+  const [datos, revisado] = await Promise.all([
+    getListado(aConsulta(estado)).catch((): Listado | null => null),
+    getRevisado().catch(() => null),
+  ]);
   return (
     <>
       <div>
         <h1 className="titulo">Descuentos</h1>
         <p className="sub">En verde, lo que comprobamos. En gris, lo que dice la tienda.</p>
-        <Descuentos arbol={arbol} estado={estado} datos={datos} ahora={ahora} />
+        <Descuentos arbol={arbol} estado={estado} datos={datos} ahora={ahora} revisado={revisado} />
       </div>
     </>
   );

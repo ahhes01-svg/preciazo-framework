@@ -7,8 +7,9 @@ import { diasMinimo, fecha, fechaDeDetalle, lecturaTarjeta, lista, money, nombre
 type Etiqueta = NonNullable<Producto['etiqueta']>;
 
 // Tarjeta de producto de Descuentos: mismo marcado y clases que el sitio actual (tema-apple.css).
-export function Tarjeta({ it, vista, entrada }: { it: Producto; vista: string; entrada?: number }) {
+export function Tarjeta({ it, vista, entrada, revisado }: { it: Producto; vista: string; entrada?: number; revisado?: string | null }) {
   const { drop, rise, pct, antes, tag } = lecturaTarjeta(it, vista);
+  const cambio = it.bajoEl ? cuando(fecha(it.bajoEl), revisado) : null;
   // Al comparador va el nombre común y el producto, para resaltarlo allá.
   const comparar = `/?q=${encodeURIComponent(it.comun || nombreComun(it))}&ver=${encodeURIComponent(it.id)}&verurl=${encodeURIComponent(it.url)}`;
   const estilo = entrada != null ? ({ '--i': String(Math.min(entrada, 11)) } as CSSProperties) : undefined;
@@ -38,11 +39,12 @@ export function Tarjeta({ it, vista, entrada }: { it: Producto; vista: string; e
             </span>
           ) : null}
         </p>
-        {tag ? (tag.tipo === 'minimo' ? <SelloMinimo tag={tag} /> : <LineaEtiqueta tag={tag} />) : null}
+        {tag ? (tag.tipo === 'minimo' ? <SelloMinimo tag={tag} /> : <LineaEtiqueta tag={tag} revisado={revisado} />) : null}
         {drop || rise ? (
           <p className={`pz-cp-save${rise ? ' is-rise' : ''}`}>
             {`${drop ? 'Bajó ' : 'Subió '}${money(Math.abs(it.precio - (it.anterior ?? 0)))} (${drop ? '−' : '+'}${pct} %) `}
-            <span className="pz-cp-src">según Preciazo{it.bajoEl ? ` · ${fecha(it.bajoEl)}` : ''}</span>
+            <span className="pz-cp-src">según Preciazo{cambio ? ` · ${cambio.fecha}` : ''}</span>
+            <Sigue al={cambio?.sigue ?? null} />
             <span className="pz-cp-when"> Antes <span className="pz-nw">{money(it.anterior ?? 0)}</span></span>
           </p>
         ) : null}
@@ -70,13 +72,26 @@ export function Tarjeta({ it, vista, entrada }: { it: Producto; vista: string; e
   );
 }
 
+// Fecha del cambio y, si fue antes del último recorrido, una línea con hasta cuándo se comprobó que
+// sigue igual («Sigue igual al 11 dic.»). Todo lo que muestra Descuentos se vio en ese recorrido.
+function cuando(cambio: string, revisado?: string | null): { fecha: string; sigue: string | null } {
+  const c = cambio.replace(/\.?$/, '.');
+  const r = revisado ? fecha(revisado).replace(/\.?$/, '.') : '';
+  return { fecha: c, sigue: r && r !== c ? r : null };
+}
+function Sigue({ al }: { al: string | null }) {
+  return al ? <span className="pz-cp-sigue">Sigue igual al {al}</span> : null;
+}
+
 // «Bajó S/ 80 según Preciazo · 8 dic.», «Mismo precio hace 16 días según Preciazo».
-function LineaEtiqueta({ tag }: { tag: Etiqueta }) {
-  const d = fechaDeDetalle(tag.detalle);
+function LineaEtiqueta({ tag, revisado }: { tag: Etiqueta; revisado?: string | null }) {
+  const f = fechaDeDetalle(tag.detalle);
+  const d = f ? cuando(f, revisado) : null;
   return (
     <p className={`pz-cp-save is-${tag.tipo}`} title={tag.detalle || ''}>
       {tag.texto}{' '}
-      <span className="pz-cp-src">según Preciazo{d ? ` · ${d}` : ''}</span>
+      <span className="pz-cp-src">según Preciazo{d ? ` · ${d.fecha}` : ''}</span>
+      <Sigue al={d?.sigue ?? null} />
       {tag.detalle ? <span className="pz-sr">. {tag.detalle}</span> : null}
     </p>
   );

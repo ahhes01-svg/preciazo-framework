@@ -47,6 +47,13 @@ export async function getCategorias(): Promise<Categoria[]> {
   return r.arbol;
 }
 
+// Último recorrido del catálogo: todo lo que muestra Descuentos se vio en él.
+export const EstadoCatalogoSchema = z.object({ run: z.string().nullish(), finished: z.string().nullish() }).passthrough();
+export async function getRevisado(): Promise<string | null> {
+  const r = await getJson('/api/catalogo/estado', EstadoCatalogoSchema, { next: { revalidate: 600 } });
+  return r.finished ?? null;
+}
+
 // ───────── Cupones ─────────
 export const CuponSchema = z.object({
   id: z.string(),

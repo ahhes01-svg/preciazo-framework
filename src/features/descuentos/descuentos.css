@@ -531,6 +531,7 @@ a.pz-cat-btn { display: inline-flex; align-items: center; text-decoration: none;
 .pz-cp-estado { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pz-cp-save.is-rise { color: #b3261e; }
 .pz-cp-save .pz-cp-src { font-weight: 500; white-space: nowrap; }
+.pz-cp-save .pz-cp-sigue { display: block; color: var(--ap-ink-2); font-weight: 500; }
 .pz-cp-save .pz-cp-when { display: block; color: var(--ap-ink-2); font-weight: 500; }
 .pz-cp-save.is-subio { color: #b3261e; }
 .pz-cp-save.is-igual { color: #8a4b00; }

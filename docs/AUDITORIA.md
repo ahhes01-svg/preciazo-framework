@@ -67,7 +67,9 @@ desajustes con el HTML inicial (#418).
    pestañas (Bajaron / De las tiendas / Subieron), filtros de descuento, precio, tienda y marca,
    filtros activos, «Mostrar más», hojas de Categoría y Filtros en celular y la misma tarjeta
    (según la tienda / según Preciazo, sello de precio más bajo, colores, «También en», Comparar).
-   Misma dirección y mismas reglas que `categorias.js` (incluida la pestaña por defecto desde el
+   Diferencia pedida por el dueño (11 dic): si el precio cambió antes del último recorrido, la
+   tarjeta agrega «Sigue igual al <fecha del recorrido>» (de `/api/catalogo/estado`), para que
+   no parezca un dato viejo. Misma dirección y mismas reglas que `categorias.js` (incluida la pestaña por defecto desde el
    17 dic); la lista llega armada desde el servidor. Estilos copiados de `tema-apple.css` con
    postcss a `src/features/descuentos/descuentos.css`. `/descuentos` y
    `/descuentos/<grupo>` redirigen como en el sitio actual. Comparado en escritorio y móvil: mismos

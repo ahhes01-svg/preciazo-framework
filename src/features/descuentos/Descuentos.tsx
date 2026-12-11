@@ -16,7 +16,7 @@ type Ir = (next: Partial<Estado>) => void;
 
 // Sección Descuentos: menú de categorías, filtros y listado. Todo el estado vive en la dirección;
 // cada cambio pide la página al servidor y, mientras llega, lo anterior queda atenuado.
-export function Descuentos({ arbol, estado, datos, ahora }: { arbol: Categoria[]; estado: Estado; datos: Listado | null; ahora: number }) {
+export function Descuentos({ arbol, estado, datos, ahora, revisado }: { arbol: Categoria[]; estado: Estado; datos: Listado | null; ahora: number; revisado: string | null }) {
   const router = useRouter();
   const [pendiente, iniciar] = useTransition();
   const [e, setE] = useOptimistic(estado);
@@ -65,7 +65,7 @@ export function Descuentos({ arbol, estado, datos, ahora }: { arbol: Categoria[]
               <button type="button" className="pz-cat-btn" onClick={() => iniciar(() => router.refresh())}>Reintentar</button>
             </div>
           ) : (
-            <Productos key={aConsulta(estado)} e={estado} datos={datos} ir={ir} animar={animar.current} />
+            <Productos key={aConsulta(estado)} e={estado} datos={datos} ir={ir} animar={animar.current} revisado={revisado} />
           )}
         </div>
       </div>
@@ -74,7 +74,7 @@ export function Descuentos({ arbol, estado, datos, ahora }: { arbol: Categoria[]
 }
 
 // ───────── listado ─────────
-function Productos({ e, datos, ir, animar }: { e: Estado; datos: Listado; ir: Ir; animar: boolean }) {
+function Productos({ e, datos, ir, animar, revisado }: { e: Estado; datos: Listado; ir: Ir; animar: boolean; revisado: string | null }) {
   const [items, setItems] = useState(datos.items);
   const [total, setTotal] = useState(datos.total);
   const [desde, setDesde] = useState(animar ? 0 : -1);   // desde qué tarjeta entran animadas
@@ -128,7 +128,7 @@ function Productos({ e, datos, ir, animar }: { e: Estado; datos: Listado; ir: Ir
   return (
     <>
       <ul className="pz-cat-grid" aria-label="Productos" ref={lista}>
-        {items.map((it, i) => <Tarjeta key={it.id} it={it} vista={e.vista} entrada={desde >= 0 && i >= desde ? i - desde : undefined} />)}
+        {items.map((it, i) => <Tarjeta key={it.id} it={it} vista={e.vista} revisado={revisado} entrada={desde >= 0 && i >= desde ? i - desde : undefined} />)}
       </ul>
       {items.length < total ? (
         <div className="pz-mas">
