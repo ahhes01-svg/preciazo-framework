@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
 import { soles } from './logica';
+import { foto } from '@/lib/foto';
 
 // «El que elegiste»: si el producto elegido en Descuentos no salió en la búsqueda, se muestra arriba
 // con los datos que traía Descuentos y se pregunta a la tienda si sigue a la venta.
@@ -36,7 +37,7 @@ export function ElegidoFijo({ ver }: { ver: string }) {
       : `No lo encontramos hoy en ${tienda}: puede que se haya agotado o cambiado de precio desde nuestra revisión de anoche. Abajo tienes otras opciones.`;
   return (
     <section ref={ref} id="pz-elegido-fijo" className={`pz-fijo${retirado ? ' is-retirado' : ''}`} aria-label="Producto que elegiste en Descuentos">
-      {d.imagen ? <img src={d.imagen} alt="" width={96} height={96} loading="lazy" /> : null}
+      {d.imagen ? <img src={foto(d.imagen)} alt="" width={96} height={96} loading="lazy" /> : null}
       <div className="pz-fijo-body">
         <p className="pz-fijo-tag">{retirado ? (estado!.estado === 'agotado' ? 'Agotado hoy' : 'Ya no está a la venta') : 'El que elegiste'}</p>
         <p className="pz-fijo-tienda">{d.tienda}</p>

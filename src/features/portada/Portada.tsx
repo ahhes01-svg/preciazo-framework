@@ -2,6 +2,7 @@ import { getPortada } from '@/lib/api';
 import { anchoBarra, DESTACADOS, nombreCompleto, pctAhorro, POPULARES, resumir, soles, urlBusqueda, type Destacado, type Resumen } from './datos';
 import { AvisoEvento, CarruselTiendas } from './Piezas';
 import './portada.css';
+import { foto } from '@/lib/foto';
 
 // Portada (sin búsqueda): lo más buscado, tiendas, aviso de fechas y «Dónde se ahorra más hoy».
 // A diferencia del sitio actual, el ranking llega ya armado desde el servidor (sin esperar en el
@@ -54,7 +55,7 @@ function Destacada({ d, s }: { d: Destacado; s: Resumen }) {
   const min = shown[0].price, max = shown[shown.length - 1].price;
   return (
     <article className="pz-deal-hero">
-      <div className="pz-deal-hero-media">{s.image ? <img src={s.image} alt={nombreCompleto(d)} loading="eager" decoding="async" width={320} height={320} /> : null}</div>
+      <div className="pz-deal-hero-media">{s.image ? <img src={foto(s.image)} alt={nombreCompleto(d)} loading="eager" decoding="async" width={320} height={320} /> : null}</div>
       <div className="pz-deal-hero-body">
         <p className="pz-deal-rank"><span>N.º 1</span> en ahorro hoy</p>
         <h3 className="pz-deal-hero-name">{nombreCompleto(d)}</h3>
@@ -83,7 +84,7 @@ function Tarjeta({ d, s, n }: { d: Destacado; s: Resumen; n: number }) {
   return (
     <a className="pz-deal" href={urlBusqueda(d.q)}>
       <span className="pz-deal-num" aria-hidden="true">{n + 1}</span>
-      <div className="pz-deal-media">{s.image ? <img src={s.image} alt="" loading="lazy" decoding="async" width={320} height={320} /> : null}</div>
+      <div className="pz-deal-media">{s.image ? <img src={foto(s.image)} alt="" loading="lazy" decoding="async" width={320} height={320} /> : null}</div>
       <span className="pz-deal-pill">Ahorras {soles(s.saving)} · −{pctAhorro(s)}%</span>
       <span className="pz-deal-name">{nombreCompleto(d)}</span>
       <span className="pz-deal-price"><strong>{soles(s.best.price)}</strong> en {s.best.store}</span>

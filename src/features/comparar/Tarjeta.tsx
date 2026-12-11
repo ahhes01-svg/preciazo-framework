@@ -5,6 +5,7 @@ import type { Resultado } from '@/lib/api';
 import { Icono, ICONOS } from '@/components/marco/iconos';
 import { LogoTienda } from './LogoTienda';
 import { consultaDetalle, precioSegun, soles, tituloUsado, type Pago } from './logica';
+import { foto } from '@/lib/foto';
 
 // Tarjeta de un resultado: tienda, etiquetas, foto, nombre, precio aplicable y acciones.
 export function Tarjeta({ r, pago, mejor, elegido, monitorear, q }: { r: Resultado; pago: Pago; mejor: boolean; elegido: boolean; monitorear: () => void; q: string }) {
@@ -83,7 +84,7 @@ function Foto({ src, alt, children }: { src?: string | null; alt: string; childr
   return (
     <div className={`pz-res-foto${!lista && src && !error ? ' is-cargando' : ''}`}>
       {src && !error
-        ? <img src={src} alt={alt} loading="lazy" onLoad={() => setLista(true)} onError={() => setError(true)} />
+        ? <img src={foto(src)} alt={alt} loading="lazy" onLoad={() => setLista(true)} onError={() => setError(true)} />
         : <div className="pz-res-foto-no"><Icono d={ICONOS.imagen} size={28} /><span>Imagen no disponible</span></div>}
       {children}
     </div>

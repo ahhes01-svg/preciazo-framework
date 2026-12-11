@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import type { Producto } from '@/lib/api';
 import { diasMinimo, fecha, fechaDeDetalle, lecturaTarjeta, lista, money, nombreComun } from './formato';
 import { textoUsado } from '@/features/comparar/logica';
+import { foto } from '@/lib/foto';
 
 type Etiqueta = NonNullable<Producto['etiqueta']>;
 
@@ -23,7 +24,7 @@ export function Tarjeta({ it, vista, entrada, revisado, hoy, prioridad = 0 }: { 
     <li className={`pz-cp${entrada != null ? ' pz-in' : ''}`} style={estilo}>
       <a className="pz-cp-media" href={it.url} {...ext} tabIndex={-1} aria-hidden="true">
         {/* Las primeras fotos se piden de inmediato (son lo primero que se ve: «LCP»); el resto, al acercarse. */}
-        {it.imagen ? <img src={it.imagen} alt="" loading={prioridad ? 'eager' : 'lazy'} fetchPriority={prioridad === 2 ? 'high' : undefined} decoding="async" width={300} height={300} /> : null}
+        {it.imagen ? <img src={foto(it.imagen)} alt="" loading={prioridad ? 'eager' : 'lazy'} fetchPriority={prioridad === 2 ? 'high' : undefined} decoding="async" width={300} height={300} /> : null}
       </a>
       <div className="pz-cp-body">
         <p className="pz-cp-store">

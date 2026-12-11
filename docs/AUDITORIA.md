@@ -191,6 +191,13 @@ con la búsqueda original. Resultado: 60 de 60 coinciden.
   mejor» (en el actual sigue el «+S/ 0.00»).
 - 180 páginas de Descuentos y 36 fichas revisadas: sin errores ni textos rotos.
 
+## 6 septies. Fotos por el servidor de imágenes (11 dic)
+
+La política de privacidad dice que las fotos pasan por nuestro servidor. En Descuentos (y en el
+actual) la mitad se pedía directo a las tiendas. Ahora toda foto de producto o logo que llegue
+como dirección externa se pide a `/api/img` (`src/lib/foto.ts`), en todas las secciones.
+Comprobado: ninguna foto se pide a otro dominio y ninguna queda rota.
+
 ## 6 quater. Rendimiento (11 dic, Lighthouse en celular)
 
 Portada 81–93, Descuentos 68, Cupones 93 (el actual: portada 87, Descuentos 71). Accesibilidad,

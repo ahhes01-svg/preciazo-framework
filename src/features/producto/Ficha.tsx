@@ -3,6 +3,7 @@ import { LogoTienda } from '@/features/comparar/LogoTienda';
 import { condicion, consejos, enlaceProducto, MIN_DIAS, money, notaHistorial, veredicto } from './datos';
 import { AlertaPrecio, BarraCompra, Compartir, FichaTecnica, Grafico, Pestanas } from './Interactivos';
 import './producto.css';
+import { foto } from '@/lib/foto';
 
 const Insignia = ({ texto, tono }: { texto: string; tono?: string }) => <span className={`pa-b is-${tono || 'soft'}`}>{texto}</span>;
 
@@ -49,7 +50,7 @@ export async function Ficha({ q, id, from }: { q: string; id: string | null; fro
 
       <section id="resumen" className="pa-panel">
         <div className="pa-hero">
-          <div className="pa-foto">{imagen ? <img alt={s.title || d.title || ''} src={imagen} /> : <span>Imagen no disponible</span>}</div>
+          <div className="pa-foto">{imagen ? <img alt={s.title || d.title || ''} src={foto(imagen)} /> : <span>Imagen no disponible</span>}</div>
           <div className="pa-min0">
             <p className="pa-origen"><LogoTienda storeId={s.storeId} store={s.store} soloLogo /><span>{[s.store, d.brand, d.category].filter(Boolean).join(' · ')}</span></p>
             <h1 className="pa-h1">{s.title || d.title}</h1>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { agregarMonitoreo, ApiError, getDetalles, type Detalles, type Ficha } from '@/lib/api';
 import { urlEntrar } from '@/features/cuenta/Sesion';
 import { datosClave, dia, G, grafico, money, SECCIONES, type Clave } from './datos';
+import { foto } from '@/lib/foto';
 
 // Partes de la página de producto que responden a la persona.
 
@@ -126,7 +127,7 @@ export function BarraCompra({ tienda, modalidad, precio, lista, url, imagen, mej
   return (
     <div className={`pa-buy${on ? ' on' : ''}`} role="region" aria-label="Comprar" aria-hidden={!on}>
       <div className="pa-buy-in">
-        {imagen ? <img src={imagen} alt="" /> : null}
+        {imagen ? <img src={foto(imagen)} alt="" /> : null}
         <div className="pa-buy-txt">
           <p>{tienda}{modalidad ? ` · ${modalidad}` : ''}{mejor ? <> · <a href="#comparar" tabIndex={on ? 0 : -1}>{mejor.tienda} a {money(mejor.precio)}</a></> : null}</p>
           <p><b>{money(precio)}</b>{lista ? <s>{money(lista)}</s> : null}</p>

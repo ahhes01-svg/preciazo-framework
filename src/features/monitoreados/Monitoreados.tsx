@@ -7,6 +7,7 @@ import { LogoGoogle, urlEntrar, useSesion } from '@/features/cuenta/Sesion';
 import { cambio, diaMes, etiquetasNuevas, fechaHora, grafica, hace, resumen, soles, textoObjetivo } from './formato';
 import { Objetivo, useVentana } from './Objetivo';
 import './monitoreados.css';
+import { foto } from '@/lib/foto';
 
 const VISTAS_KEY = 'pz-alertas-vistas';
 
@@ -139,10 +140,10 @@ function Tarjeta({ p, etiqueta, actualizar, quitar, objetivo }: { p: Monitoreado
     <article className="pz-mon-card">
       <div className="pz-mon-fila">
         <div className="pz-mon-prod">
-          {p.imageUrl ? <img src={p.imageUrl} alt="" loading="lazy" className="pz-mon-img" /> : <div className="pz-mon-img pz-mon-img-vacia" aria-hidden="true">{(tienda || '?').slice(0, 1)}</div>}
+          {p.imageUrl ? <img src={foto(p.imageUrl)} alt="" loading="lazy" className="pz-mon-img" /> : <div className="pz-mon-img pz-mon-img-vacia" aria-hidden="true">{(tienda || '?').slice(0, 1)}</div>}
           <div className="pz-mon-meta">
             {p.status && p.status !== 'ok' ? <span className={`pz-mon-estado is-${p.status === 'pending' ? 'manual' : 'limitado'}`}>{p.status === 'pending' ? 'Manual' : 'Limitado'}</span> : null}
-            <span className="pz-mon-tienda">{p.storeLogo ? <img src={p.storeLogo} alt="" className="pz-mon-tienda-logo" /> : null}{tienda}</span>
+            <span className="pz-mon-tienda">{p.storeLogo ? <img src={foto(p.storeLogo)} alt="" className="pz-mon-tienda-logo" /> : null}{tienda}</span>
             {etiqueta ? <span className="pz-alerta-tag">{etiqueta}</span> : null}
           </div>
           <a className="pz-mon-titulo" href={p.url} target="_blank" rel="noreferrer">{p.title}</a>
@@ -155,7 +156,7 @@ function Tarjeta({ p, etiqueta, actualizar, quitar, objetivo }: { p: Monitoreado
           </div>
           {masBarato ? (
             <a className="pz-mon-mejor" href={masBarato.url} target="_blank" rel="noopener noreferrer">
-              {masBarato.storeLogo ? <img src={masBarato.storeLogo} alt="" className="pz-mon-tienda-logo" /> : null}
+              {masBarato.storeLogo ? <img src={foto(masBarato.storeLogo)} alt="" className="pz-mon-tienda-logo" /> : null}
               <span>En {masBarato.storeName || masBarato.store} está <strong>{soles((p.currentPrice ?? 0) - masBarato.price, p.currency)} más barato</strong> ({soles(masBarato.price, p.currency)})</span>
               <span aria-hidden="true" className="pz-mon-mejor-ir">Ver</span>
             </a>
@@ -231,7 +232,7 @@ function ConfirmarQuitar({ p, cancelar, confirmar }: { p: Monitoreado; cancelar:
     <div className="pz-obj-fondo" onClick={(e) => { if (e.target === e.currentTarget) cancelar(); }}>
       <div className="pz-obj-caja pz-quitar" role="alertdialog" aria-modal="true" aria-labelledby="pz-quitar-titulo" aria-describedby="pz-quitar-texto">
         <div className="pz-quitar-cab">
-          {p.imageUrl ? <img src={p.imageUrl} alt="" className="pz-quitar-img" /> : null}
+          {p.imageUrl ? <img src={foto(p.imageUrl)} alt="" className="pz-quitar-img" /> : null}
           <div>
             <h2 id="pz-quitar-titulo" className="pz-obj-titulo">¿Dejar de monitorear?</h2>
             <p className="pz-quitar-prod">{p.title}</p>
