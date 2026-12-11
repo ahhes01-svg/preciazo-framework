@@ -176,6 +176,32 @@ export const ProgresoSchema = z.object({
   completed: z.number(), total: z.number(), interpretedQuery: txt,
 }).passthrough();
 
+// ───────── Página de producto (/producto) ─────────
+const OfertaFichaSchema = z.object({
+  id: z.string(), title: txt, store: z.string(), storeId: z.string(), url: z.string(), price: z.number(),
+  listPrice: nro, cardPrice: nro, cardLabel: txt, priceVerified: z.boolean().nullish(), condition: txt,
+  purchaseModeLabel: txt, conditions: z.array(z.string()).nullish(), seller: txt, alsoOffers: nro, image: txt,
+}).passthrough();
+export const FichaSchema = z.object({
+  found: z.boolean(), title: txt, brand: txt, category: txt, image: txt, note: txt, fetchedAt: txt,
+  best: OfertaFichaSchema.nullish(), selected: OfertaFichaSchema.nullish(),
+  stats: z.object({ min: z.number(), max: z.number(), difference: z.number(), stores: z.number() }).passthrough().nullish(),
+  offers: z.array(OfertaFichaSchema).nullish().transform((v) => v ?? []),
+  variants: z.array(z.object({ label: z.string(), query: z.string(), min: z.number(), current: z.boolean().nullish() }).passthrough()).nullish().transform((v) => v ?? []),
+  history: z.array(z.object({ d: z.string(), min: z.number() }).passthrough()).nullish().transform((v) => v ?? []),
+  specs: z.array(z.tuple([z.string(), z.union([z.string(), z.number()]).transform(String)])).nullish().transform((v) => v ?? []),
+}).passthrough();
+export type Ficha = z.infer<typeof FichaSchema>;
+export type OfertaFicha = z.infer<typeof OfertaFichaSchema>;
+export const DetallesSchema = z.object({
+  specs: z.array(z.object({ name: z.string(), value: z.union([z.string(), z.number()]).transform(String), section: txt, store: txt })).nullish().transform((v) => v ?? []),
+  description: txt, descriptionSource: txt, sources: z.array(z.string()).nullish(),
+}).passthrough();
+export type Detalles = z.infer<typeof DetallesSchema>;
+const consultaFicha = (q: string, id?: string | null) => `q=${encodeURIComponent(q)}${id ? `&id=${encodeURIComponent(id)}` : ''}`;
+export const getFicha = (q: string, id?: string | null) => getJson(`/api/product?${consultaFicha(q, id)}`, FichaSchema, { next: { revalidate: 300 } });
+export const getDetalles = (q: string, id?: string | null) => getJson(`/api/product-details?${consultaFicha(q, id)}`, DetallesSchema);
+
 // ───────── Portada: «Dónde se ahorra más hoy» ─────────
 export const OfertaPortadaSchema = z.object({
   kind: z.string().nullish(), tier: z.string().nullish(), priceVerified: z.boolean().nullish(),

@@ -11,6 +11,8 @@ import {
   rutaNormal, sinRepetidos, soles, type Filtros,
 } from './logica';
 import { Tarjeta } from './Tarjeta';
+import { LogoTienda } from './LogoTienda';
+import { useReordenar } from './useReordenar';
 import { PanelFiltros } from './Filtros';
 import { ElegidoFijo } from './Elegido';
 import './comparar.css';
@@ -108,6 +110,12 @@ export function Resultados({ q }: { q: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, intento]);
 
+  // El botón «Buscar precios» del encabezado muestra que se está buscando.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('pz:buscando', { detail: cargando }));
+    return () => { window.dispatchEvent(new CustomEvent('pz:buscando', { detail: false })); };
+  }, [cargando]);
+
   // Primera búsqueda desde la portada: la vista baja a los resultados.
   useEffect(() => {
     let ir = false;
@@ -128,6 +136,7 @@ export function Resultados({ q }: { q: string }) {
   const grupos = useMemo(() => comparaciones(verificados, f.pago), [verificados, f.pago]);
   const ahorro = grupos.find((g) => g.saving > 0) ?? null;
   const activos = filtrosActivos(f, tiendas);
+  useReordenar(lista);
   const limpiar = () => setF(FILTROS_INICIALES);
   useEffect(() => { setLimite(PASO); setOtros(false); }, [q]);
 
@@ -360,21 +369,6 @@ function Comparacion({ grupos, pago }: { grupos: ReturnType<typeof comparaciones
         </div>
       </details>
     </section>
-  );
-}
-
-// Logo de la tienda (o sus iniciales) y su nombre.
-const LOGOS: Record<string, string> = { estilos: 'ico', movistar: 'svg', claro: 'svg' };
-export function LogoTienda({ storeId, store, caption }: { storeId: string; store: string; caption?: string }) {
-  const [error, setError] = useState(false);
-  const ini = store.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-  return (
-    <span className="pz-res-tienda">
-      <span className="pz-res-tienda-logo" aria-hidden="true">
-        {!error ? <img src={`/store-logos/${storeId}.${LOGOS[storeId] || 'png'}`} alt="" referrerPolicy="no-referrer" onError={() => setError(true)} /> : <span>{ini}</span>}
-      </span>
-      <span className="pz-res-tienda-txt"><span className="pz-res-tienda-n">{store}</span>{caption ? <span className="pz-res-tienda-c">{caption}</span> : null}</span>
-    </span>
   );
 }
 

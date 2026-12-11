@@ -1,0 +1,15 @@
+/* Logo y nombre de la tienda (resultados, comparación y página de producto). */
+/* Tienda (logo y nombre) */
+.pz-res-tienda { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pz-res-tienda-logo { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 4px; overflow: hidden; border: 1px solid var(--ap-line); border-radius: 12px; background: #fff; }
+.pz-res-tienda-logo img { width: 100%; height: 100%; object-fit: contain; }
+.pz-res-tienda-logo span { color: #4b5563; font-size: 10px; font-weight: 800; }
+.pz-res-tienda-txt { min-width: 0; }
+.pz-res-tienda-n { display: block; overflow: hidden; font-size: 14px; line-height: 20px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.pz-res-tienda-c { display: block; overflow: hidden; color: var(--ap-green); font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 767px) {
+  .pz-res-tienda { gap: 6px; }
+  .pz-res-tienda-logo { width: 24px; height: 24px; padding: 2px; border-radius: 10px; }
+  .pz-res-tienda-n { font-size: 12px; line-height: 16px; }
+}

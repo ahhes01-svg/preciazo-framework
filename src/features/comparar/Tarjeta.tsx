@@ -2,9 +2,8 @@
 
 import { useState } from 'react';
 import type { Resultado } from '@/lib/api';
-import { LEGADO } from '@/lib/config';
 import { Icono, ICONOS } from '@/components/marco/iconos';
-import { LogoTienda } from './Resultados';
+import { LogoTienda } from './LogoTienda';
 import { precioSegun, soles, tituloUsado, type Pago } from './logica';
 
 // Tarjeta de un resultado: tienda, etiquetas, foto, nombre, precio aplicable y acciones.
@@ -22,10 +21,9 @@ export function Tarjeta({ r, pago, mejor, elegido, monitorear, q }: { r: Resulta
   const tono = r.kind === 'accessory' ? 'is-azul' : r.matchVerified ? ((r.matchScore ?? 0) >= 0.86 ? 'is-verde' : (r.matchScore ?? 0) >= 0.62 ? 'is-azul' : '') : '';
   const etiqueta = r.engine ? r.tierLabel : r.kind === 'accessory' ? 'Relacionado' : r.matchVerified ? `${Math.round((r.matchScore ?? 0) * 100)}%` : 'Por confirmar';
   const coincidencia = r.engine ? (r.matchLabel === 'Coincidencia exacta' ? null : r.matchLabel) : r.kind === 'accessory' ? 'Complemento del producto' : r.matchVerified ? r.matchLabel : 'Identidad sin confirmar';
-  // «Detalles» sigue en el sitio actual hasta migrar la página de producto.
-  const detalles = r.engine && r.detailQuery ? `${LEGADO}/producto?q=${encodeURIComponent(r.detailQuery)}&id=${encodeURIComponent(r.id)}&from=${encodeURIComponent(q)}` : null;
+  const detalles = r.engine && r.detailQuery ? `/producto?q=${encodeURIComponent(r.detailQuery)}&id=${encodeURIComponent(r.id)}&from=${encodeURIComponent(q)}` : null;
   return (
-    <article className={`pz-res${mejor ? ' is-mejor' : ''}${r.kind === 'accessory' ? ' is-accesorio' : ''}${elegido ? ' pz-elegido' : ''}`}>
+    <article data-id={r.id} className={`pz-res${mejor ? ' is-mejor' : ''}${r.kind === 'accessory' ? ' is-accesorio' : ''}${elegido ? ' pz-elegido' : ''}`}>
       <div className="pz-res-top">
         <div className="pz-res-top-izq">
           <LogoTienda storeId={r.storeId} store={r.store} />

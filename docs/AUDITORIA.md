@@ -102,8 +102,15 @@ desajustes con el HTML inicial (#418).
      objetivo) y producto elegido desde Descuentos (resaltado, la vista baja hasta él o tarjeta
      fija «El que elegiste»). Comparado con el sitio actual: mismas cifras, mismo orden, mismo
      «Mostrar más» y grupos en tres búsquedas.
-   - Pendiente: «Detalles» abre todavía `/producto` del sitio actual. No se migró la precarga de
-     búsquedas populares ni la animación de reordenar tarjetas (solo la entrada).
+   - **Página de producto** (`/producto`, «Detalles») — ✅ migrada (10 dic): resumen con variantes,
+     precio y «más barato en…», ficha técnica (datos clave, secciones, descripción), historial con
+     gráfico interactivo, alerta de precio, «Antes de comprar», comparación por tienda, índice fijo
+     y barra de compra. Ahora va dentro del marco común (la del sitio actual tenía un menú propio
+     desactualizado) y llega armada desde el servidor; la ficha técnica se lee después. Mismos datos
+     que el sitio actual (11 tiendas, 15 filas, 55 datos de ficha en la prueba).
+   - **Animaciones**: entrada de tarjetas, deslizamiento al reordenarse cuando responde otra tienda
+     (fundido si el salto es largo; nada con «reducir movimiento»), botón «Buscando precios…».
+   - Pendiente (rendimiento, no visible): la precarga de búsquedas populares en segundo plano.
 5. **Cambio de dominio**: cuando todo esté probado, el dominio pasa a este proyecto en Vercel. Si
    algo falla, se devuelve al sitio actual en un minuto.
 

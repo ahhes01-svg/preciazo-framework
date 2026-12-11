@@ -51,7 +51,10 @@ html.dark .pz-hero-caja { border-color: rgba(255, 255, 255, 0.12); }
 }
 .pz-hero-ir:hover { background: var(--ap-blue-hover); }
 .pz-hero-ir:active { transform: scale(0.98); }
-.pz-hero-ir:disabled { opacity: .7; cursor: progress; }
+.pz-hero-ir:disabled { opacity: .75; cursor: wait; }
+.pz-hero-giro { width: 20px; height: 20px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: pz-hero-giro 800ms linear infinite; }
+@keyframes pz-hero-giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pz-hero-giro { animation: none; } }
 /* Con una búsqueda, el encabezado se compacta (una línea, sin descripción). */
 .pz-hero.is-busqueda { padding-top: 28px; padding-bottom: 28px; }
 .pz-hero.is-busqueda h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.08; }

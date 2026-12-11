@@ -12,12 +12,19 @@ export function Buscador({ q = '' }: { q?: string }) {
   const router = useRouter();
   const [texto, setTexto] = useState(q);
   useEffect(() => { setTexto(q); }, [q]);
+  // Mientras llegan los resultados, el botón gira y dice «Buscando precios…» (como el sitio actual).
+  const [buscando, setBuscando] = useState(false);
+  useEffect(() => {
+    const f = (e: Event) => setBuscando(!!(e as CustomEvent<boolean>).detail);
+    window.addEventListener('pz:buscando', f);
+    return () => window.removeEventListener('pz:buscando', f);
+  }, []);
   const busqueda = !!q;
   return (
     <section className={`pz-hero${busqueda ? ' is-busqueda' : ''}`} aria-labelledby="pz-hero-t">
       <h1 id="pz-hero-t">Encuentra tu{busqueda ? ' ' : <br />}<span className="pz-grad">preciazo.</span></h1>
       {busqueda ? null : <Saludo />}
-      <form className="pz-hero-form" role="search" action="/" method="get" onSubmit={(e) => {
+      <form className="pz-hero-form" role="search" aria-busy={buscando} action="/" method="get" onSubmit={(e) => {
         e.preventDefault();
         const t = texto.trim();
         if (t.length < 2) { document.getElementById('product-search')?.focus(); return; }
@@ -30,7 +37,12 @@ export function Buscador({ q = '' }: { q?: string }) {
           <span className="pz-hero-lupa"><Icono d={ICONOS.buscar} size={20} /></span>
           <input id="product-search" name="q" type="search" autoComplete="off" enterKeyHint="search" maxLength={120}
             placeholder="Ej.: iPhone 16 Pro 256 GB" value={texto} onChange={(e) => setTexto(e.target.value)} />
-          <button type="submit" className="pz-hero-ir"><Icono d={ICONOS.paquete} size={18} />Buscar precios</button>
+          <button type="submit" className="pz-hero-ir" disabled={buscando}>
+            {buscando ? <><span className="pz-hero-giro" aria-hidden="true" />Buscando precios…</> : <><Icono d={ICONOS.paquete} size={18} />Buscar precios</>}
+          </button>
+        </div>
+        <div id="search-feedback" aria-live="polite">
+          {buscando ? <p className="pz-sr">Estamos consultando precios en las tiendas disponibles.</p> : null}
         </div>
       </form>
     </section>
