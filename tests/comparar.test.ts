@@ -69,3 +69,14 @@ describe('portada', () => {
     expect(iniciales('La Curacao')).toBe('LC');
   });
 });
+
+describe('precarga de búsquedas (mismas listas que el sitio actual)', async () => {
+  const { ALTA, FIJAS, ROTAN, sirve } = await import('@/features/comparar/precarga');
+  it('listas', () => {
+    expect(FIJAS).toHaveLength(6); expect(ALTA).toHaveLength(15); expect(ROTAN).toHaveLength(40);
+  });
+  it('no guarda respuestas con operadoras caídas', () => {
+    expect(sirve({ checks: [{ id: 'movistar', status: 'error' }] } as never)).toBe(false);
+    expect(sirve({ checks: [{ id: 'falabella', status: 'error' }, { id: 'claro', status: 'ok' }] } as never)).toBe(true);
+  });
+});

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Cuenta } from '@/features/cuenta/Cuenta';
 import { useSesion } from '@/features/cuenta/Sesion';
+import { useCalentarPopulares } from '@/features/comparar/precarga';
 import { AgregarEnlace } from '@/features/monitoreados/AgregarEnlace';
 import { BotonTema } from './Tema';
 import { Icono, ICONOS } from './iconos';
@@ -32,6 +33,7 @@ export function Marco({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const [agregar, setAgregar] = useState(false);
   const { faltaSesion, pedirSesion } = useSesion();
+  useCalentarPopulares();
 
   // El cajón se cierra al cambiar de página o con Escape.
   useEffect(() => { setMenu(false); }, [ruta]);

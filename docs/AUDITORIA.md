@@ -88,7 +88,7 @@ desajustes con el HTML inicial (#418).
    monitoreas» en vez de una lista vacía; el menú de la cuenta no tiene el cambio de tema (este
    sitio sigue el tema del sistema). Comparado en local contra el sitio actual (mismos datos).
    Pendiente para cuando se migre el comparador: «Monitorear» y «Agregar enlace».
-4. **Comparar** — ✅ migrado (10 dic), salvo la página de producto:
+4. **Comparar** — ✅ migrado (10 dic):
    - **Marco del sitio** igual al actual: cabecera (logo, buscador fuera de Comparar, modo oscuro
      con la misma clave `precioalerta:theme`, «Agregar enlace», cuenta), menú lateral (cajón en
      celular; replegado a íconos en Descuentos) y pie.
@@ -110,7 +110,12 @@ desajustes con el HTML inicial (#418).
      que el sitio actual (11 tiendas, 15 filas, 55 datos de ficha en la prueba).
    - **Animaciones**: entrada de tarjetas, deslizamiento al reordenarse cuando responde otra tienda
      (fundido si el salto es largo; nada con «reducir movimiento»), botón «Buscando precios…».
-   - Pendiente (rendimiento, no visible): la precarga de búsquedas populares en segundo plano.
+   - **Precarga** (10 dic), mismas reglas que el sitio actual: al hacer una pausa escribiendo en el
+     buscador de la portada se pide la búsqueda por adelantado (vale 10 min) y al buscar aparece al
+     instante; una vez por hora, con el navegador libre, se calientan las búsquedas populares (fijas,
+     3 de alta demanda y 5 que rotan), las 3 últimas de la persona y 2 que monitorea, de a 2 (valen
+     3 h). Nada con ahorro de datos ni en 2G/3G. Mismas claves de `localStorage`.
+   - Con esto el comparador queda completo.
 5. **Cambio de dominio**: cuando todo esté probado, el dominio pasa a este proyecto en Vercel. Si
    algo falla, se devuelve al sitio actual en un minuto.
 

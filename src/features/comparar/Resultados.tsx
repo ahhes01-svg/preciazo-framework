@@ -8,11 +8,11 @@ import { Objetivo } from '@/features/monitoreados/Objetivo';
 import { Icono, ICONOS } from '@/components/marco/iconos';
 import {
   capacidades, comparaciones, esElegido, filtrar, filtrosActivos, FILTROS_INICIALES, mejor, ordenLista, parcial, precioSegun,
-  rutaNormal, sinRepetidos, soles, type Filtros,
-} from './logica';
+  rutaNormal, sinRepetidos, soles, type Filtros, normalizar } from './logica';
 import { Tarjeta } from './Tarjeta';
 import { LogoTienda } from './LogoTienda';
 import { useReordenar } from './useReordenar';
+import { cortarPrecarga, guardada, recordarBusqueda } from './precarga';
 import { PanelFiltros } from './Filtros';
 import { ElegidoFijo } from './Elegido';
 import './comparar.css';
@@ -47,10 +47,26 @@ export function Resultados({ q }: { q: string }) {
   useEffect(() => {
     const ctrl = new AbortController();
     let vivo = true;
+    const terminar = (fin: Busqueda) => {
+      if (!vivo) return;
+      const todos = sinRepetidos(fin.results ?? []);
+      const verificados = todos.filter((r) => r.kind === 'product' && r.priceVerified);
+      setItems(todos);
+      setTitulo(fin.interpretedQuery?.trim() || q);
+      setResumen({ responded: fin.summary?.storesResponded ?? 0, queried: fin.summary?.storesQueried ?? fin.checks?.length ?? 0, updatedAt: fin.fetchedAt ?? new Date().toISOString(), interpretedQuery: fin.interpretedQuery, engine: fin.engine });
+      setMensaje(verificados.length ? (fin.interpretedQuery ? `Resultados para “${fin.interpretedQuery}”.` : 'Comparamos coincidencias del producto y ocultamos los accesorios.') : 'No encontramos ofertas verificadas del producto solicitado.');
+      setEstado(verificados.length ? 'success' : 'no-results');
+      setProgreso(null);
+      recordarBusqueda(normalizar(q));
+    };
     (async () => {
       setEstado('loading'); setCargando(true); setItems([]); setResumen(null); setProgreso(null); setMensaje('Consultando tiendas…');
       const incluir = ver && sp.get('q') === q ? `&incluir=${encodeURIComponent(ver)}` : '';
       try {
+        // Respuesta ya precargada (mientras se escribía o de las búsquedas populares): al instante.
+        const lista = !incluir && intento === 0 ? guardada(q) : null;
+        if (lista) { terminar(lista); return; }
+        cortarPrecarga(q);
         const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&stream=1${incluir}`, { signal: ctrl.signal });
         if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error((e as { error?: string }).error ?? 'No se pudo completar la búsqueda.'); }
         let final: Busqueda | null = null;
@@ -87,15 +103,7 @@ export function Resultados({ q }: { q: string }) {
         }
         const fin = final as Busqueda | null;
         if (!fin) throw new Error('La búsqueda terminó sin una respuesta completa.');
-        if (!vivo) return;
-        const todos = sinRepetidos(fin.results ?? []);
-        const verificados = todos.filter((r) => r.kind === 'product' && r.priceVerified);
-        setItems(todos);
-        setTitulo(fin.interpretedQuery?.trim() || q);
-        setResumen({ responded: fin.summary?.storesResponded ?? 0, queried: fin.summary?.storesQueried ?? fin.checks?.length ?? 0, updatedAt: fin.fetchedAt ?? new Date().toISOString(), interpretedQuery: fin.interpretedQuery, engine: fin.engine });
-        setMensaje(verificados.length ? (fin.interpretedQuery ? `Resultados para “${fin.interpretedQuery}”.` : 'Comparamos coincidencias del producto y ocultamos los accesorios.') : 'No encontramos ofertas verificadas del producto solicitado.');
-        setEstado(verificados.length ? 'success' : 'no-results');
-        setProgreso(null);
+        terminar(fin);
       } catch (e) {
         if ((e instanceof DOMException && e.name === 'AbortError') || !vivo) return;
         // Un error de forma de datos no se muestra tal cual (es técnico): mensaje general.

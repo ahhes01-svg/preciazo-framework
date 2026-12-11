@@ -1,5 +1,6 @@
 'use client';
 
+import { usePrecargaAlEscribir } from '@/features/comparar/precarga';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useSesion } from '@/features/cuenta/Sesion';
@@ -12,6 +13,7 @@ export function Buscador({ q = '' }: { q?: string }) {
   const router = useRouter();
   const [texto, setTexto] = useState(q);
   useEffect(() => { setTexto(q); }, [q]);
+  usePrecargaAlEscribir(texto === q ? '' : texto);
   // Mientras llegan los resultados, el botón gira y dice «Buscando precios…» (como el sitio actual).
   const [buscando, setBuscando] = useState(false);
   useEffect(() => {
