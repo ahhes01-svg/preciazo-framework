@@ -512,16 +512,19 @@ a.pz-cat-btn { display: inline-flex; align-items: center; text-decoration: none;
 @media (max-width: 767px) { .pz-cat-list > .pz-cat-views .pz-v-corto { display: inline; } }
 .pz-cp-store-pct { display: block; margin-top: 1px; }
 .pz-cp-compare-t { display: none; }
-@media (min-width: 1024px) {
+/* «Comparar» con texto solo si la tarjeta es lo bastante ancha (con 3–4 columnas en pantallas de
+   1024–1300 px la tarjeta mide ~195–210 px y el texto se cortaba, también en el sitio actual). */
+.pz-cp { container-type: inline-size; }
+@container (min-width: 228px) {
   .pz-cp-actions { grid-template-columns: 1fr 1fr; }
 }
-@media (min-width: 1024px) {
+@container (min-width: 228px) {
   .pz-cp-compare { width: auto; gap: 5px; padding: 0 10px; }
 }
-@media (min-width: 1024px) {
+@container (min-width: 228px) {
   .pz-cp-compare svg { width: 16px; height: 16px; flex: none; }
 }
-@media (min-width: 1024px) {
+@container (min-width: 228px) {
   .pz-cp-compare-t { display: inline; }
 }
 .pz-cp-colors { margin: 4px 0 0; color: var(--ap-ink-2); font-size: 0.75rem; }
@@ -530,8 +533,8 @@ a.pz-cat-btn { display: inline-flex; align-items: center; text-decoration: none;
 .pz-cp-estado { width: fit-content; margin: 4px 0 0; padding: 1px 8px; border-radius: 6px; background: var(--ap-fill); color: var(--ap-ink-2); font-size: 0.6875rem; font-weight: 600; }
 .pz-cp-estado { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pz-cp-save.is-rise { color: #b3261e; }
-.pz-cp-save .pz-cp-src { font-weight: 500; white-space: nowrap; }
-.pz-cp-save .pz-cp-sigue { display: block; color: var(--ap-ink-2); font-weight: 500; }
+.pz-cp-save .pz-cp-src { display: block; font-weight: 500; }
+/* «según Preciazo · desde el 9 dic.»: la fecha no se parte; si no cabe, pasa entera a la línea siguiente. */
 .pz-cp-save .pz-cp-when { display: block; color: var(--ap-ink-2); font-weight: 500; }
 .pz-cp-save.is-subio { color: #b3261e; }
 .pz-cp-save.is-igual { color: #8a4b00; }

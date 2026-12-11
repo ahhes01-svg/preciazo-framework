@@ -8,7 +8,7 @@ import { LEGADO } from '@/lib/config';
 import {
   DESCUENTOS, STEP, type Estado, aConsulta, aDireccion, buscarCat, cambiar, cuenta, filtrosActivos, gruposConProductos,
 } from './estado';
-import { int, money } from './formato';
+import { fecha, int, money } from './formato';
 import { Tarjeta } from './Tarjeta';
 import './descuentos.css';
 
@@ -65,7 +65,7 @@ export function Descuentos({ arbol, estado, datos, ahora, revisado }: { arbol: C
               <button type="button" className="pz-cat-btn" onClick={() => iniciar(() => router.refresh())}>Reintentar</button>
             </div>
           ) : (
-            <Productos key={aConsulta(estado)} e={estado} datos={datos} ir={ir} animar={animar.current} revisado={revisado} />
+            <Productos key={aConsulta(estado)} e={estado} datos={datos} ir={ir} animar={animar.current} revisado={revisado} hoy={fecha(new Date(ahora).toISOString())} />
           )}
         </div>
       </div>
@@ -74,8 +74,12 @@ export function Descuentos({ arbol, estado, datos, ahora, revisado }: { arbol: C
 }
 
 // ───────── listado ─────────
-function Productos({ e, datos, ir, animar, revisado }: { e: Estado; datos: Listado; ir: Ir; animar: boolean; revisado: string | null }) {
+function Productos({ e, datos, ir, animar, revisado, hoy }: { e: Estado; datos: Listado; ir: Ir; animar: boolean; revisado: string | null; hoy: string }) {
+  // items: todo lo que ya llegó (en «Bajaron» puede ser la lista entera, ordenada por día);
+  // mostrados: cuántas tarjetas se ven. «Mostrar más» primero muestra lo que ya está y recién
+  // después pide más a la API.
   const [items, setItems] = useState(datos.items);
+  const [mostrados, setMostrados] = useState(Math.min(STEP, datos.items.length));
   const [total, setTotal] = useState(datos.total);
   const [desde, setDesde] = useState(animar ? 0 : -1);   // desde qué tarjeta entran animadas
   const [cargando, setCargando] = useState(false);
@@ -88,7 +92,7 @@ function Productos({ e, datos, ir, animar, revisado }: { e: Estado; datos: Lista
     const a = lista.current?.children[enfocar.current]?.querySelector<HTMLAnchorElement>('h3 a');
     a?.focus({ preventScroll: true });
     enfocar.current = null;
-  }, [items]);
+  }, [items, mostrados]);
 
   const sinFiltros = !e.tiendas.length && !e.marcas.length && e.pmin == null && e.pmax == null;
   if (!items.length && e.vista !== 'descuento' && sinFiltros) {
@@ -114,25 +118,34 @@ function Productos({ e, datos, ir, animar, revisado }: { e: Estado; datos: Lista
   }
 
   const mas = async () => {
+    if (mostrados < items.length) {
+      enfocar.current = mostrados;
+      setDesde(mostrados);
+      setMostrados(Math.min(mostrados + STEP, items.length));
+      return;
+    }
     setCargando(true); setError(false);
     try {
       const d = await getListado(aConsulta(e, items.length));
       enfocar.current = items.length;
       setDesde(items.length);
-      setItems(items.concat(d.items));
+      const ya = new Set(items.map((it) => it.id));
+      const nuevos = d.items.filter((it) => !ya.has(it.id));
+      setItems(items.concat(nuevos));
+      setMostrados(items.length + nuevos.length);
       setTotal(d.total);
     } catch { setError(true); }
     setCargando(false);
   };
-  const siguiente = Math.min(STEP, total - items.length);
+  const siguiente = Math.min(STEP, total - mostrados);
   return (
     <>
       <ul className="pz-cat-grid" aria-label="Productos" ref={lista}>
-        {items.map((it, i) => <Tarjeta key={it.id} it={it} vista={e.vista} revisado={revisado} entrada={desde >= 0 && i >= desde ? i - desde : undefined} />)}
+        {items.slice(0, mostrados).map((it, i) => <Tarjeta key={it.id} it={it} vista={e.vista} revisado={revisado} hoy={hoy} entrada={desde >= 0 && i >= desde ? i - desde : undefined} />)}
       </ul>
-      {items.length < total ? (
+      {mostrados < total ? (
         <div className="pz-mas">
-          <p className="pz-mas-estado" aria-live="polite">{error ? 'No se pudieron cargar más productos. Inténtalo otra vez.' : `Viendo ${int(items.length)} de ${int(total)} productos`}</p>
+          <p className="pz-mas-estado" aria-live="polite">{error ? 'No se pudieron cargar más productos. Inténtalo otra vez.' : `Viendo ${int(mostrados)} de ${int(total)} productos`}</p>
           <button type="button" className="pz-mas-btn" disabled={cargando} onClick={mas}>{cargando ? 'Cargando…' : `Mostrar ${siguiente} más`}</button>
         </div>
       ) : null}

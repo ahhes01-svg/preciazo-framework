@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { Descuentos } from '@/features/descuentos/Descuentos';
-import { aConsulta, buscarCat, destinoValido, leerEstado } from '@/features/descuentos/estado';
-import { getCategorias, getListado, getRevisado, type Listado } from '@/lib/api';
+import { buscarCat, destinoValido, leerEstado } from '@/features/descuentos/estado';
+import { getCategorias, getRevisado, type Listado } from '@/lib/api';
+import { listadoDescuentos } from '@/features/descuentos/orden';
 
 type Props = PageProps<'/descuentos/[grupo]/[sub]'>;
 
@@ -33,7 +34,7 @@ export default async function Subcategoria(props: Props) {
   if (cat !== `${grupo}/${sub}`) redirect(`/descuentos/${cat}`);
   const estado = leerEstado(cat, sp, ahora);
   const [datos, revisado] = await Promise.all([
-    getListado(aConsulta(estado)).catch((): Listado | null => null),
+    listadoDescuentos(estado).catch((): Listado | null => null),
     getRevisado().catch(() => null),
   ]);
   return (

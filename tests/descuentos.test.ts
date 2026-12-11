@@ -65,3 +65,13 @@ describe('formato de la tarjeta', () => {
     expect(nombreComun({ nombre: 'Celular Samsung Galaxy S25 Ultra 256GB', marca: 'Samsung' })).toBe('Celular Samsung Galaxy S25');
   });
 });
+
+describe('«Bajaron de precio»: primero lo más reciente', async () => {
+  const { ordenarPorDia } = await import('@/features/descuentos/orden');
+  it('ordena por día (hora de Lima) y respeta el orden dentro del día', () => {
+    const it = (id: string, bajoEl: string | null) => ({ id, bajoEl }) as never;
+    const r = ordenarPorDia([it('a', '2026-12-09T07:00:00Z'), it('b', '2026-12-11T07:00:00Z'), it('c', '2026-12-10T07:00:00Z'), it('d', '2026-12-11T08:00:00Z'), it('e', '2026-12-11T04:30:00Z')]);
+    // 04:30 UTC del 11 = 23:30 del 10 en Lima.
+    expect(r.map((x: { id: string }) => x.id)).toEqual(['b', 'd', 'c', 'e', 'a']);
+  });
+});
