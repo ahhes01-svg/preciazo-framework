@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default async function Pagina() {
   let datos;
   try { datos = await getCupones(); } catch { datos = null; }
-  if (datos) return <Cupones cupones={datos.cupones} />;
+  if (datos) return <Cupones cupones={datos.cupones} actualizado={datos.actualizado} />;
   return (
     <div>
       <h1 className="titulo">Cupones y beneficios</h1>

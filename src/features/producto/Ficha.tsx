@@ -54,13 +54,13 @@ export async function Ficha({ q, id, from }: { q: string; id: string | null; fro
             <p className="pa-origen"><LogoTienda storeId={s.storeId} store={s.store} soloLogo /><span>{[s.store, d.brand, d.category].filter(Boolean).join(' · ')}</span></p>
             <h1 className="pa-h1">{s.title || d.title}</h1>
             {d.variants.length > 1 ? (
-              <div className="pa-variantes" role="list" aria-label="Variantes">
+              <nav className="pa-variantes" aria-label="Variantes">
                 {d.variants.map((x) => (
-                  <a key={x.query} role="listitem" href={enlaceProducto(x.query, from)} aria-current={x.current ? 'true' : undefined} className={`pa-fila${x.current ? ' is-mejor' : ''}`}>
+                  <a key={x.query} href={enlaceProducto(x.query, from)} aria-current={x.current ? 'true' : undefined} className={`pa-fila${x.current ? ' is-mejor' : ''}`}>
                     <b>{x.label}</b><span className="pa-gris">desde {money(x.min)}</span>
                   </a>
                 ))}
-              </div>
+              </nav>
             ) : null}
             <div className="pa-precio-caja">
               <div className="pa-precio-cab">

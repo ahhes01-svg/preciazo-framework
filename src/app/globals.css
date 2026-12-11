@@ -30,8 +30,10 @@ html.dark {
   --ap-ink: #f5f5f7;
   --ap-ink-2: #a1a1a6;
   --ap-line: #38383a;
-  --ap-blue: #0a84ff;
-  --ap-blue-hover: #409cff;
+  /* Botones azules en oscuro: #0071e3 en vez del #0a84ff de Apple, para que el texto blanco tenga
+     contraste suficiente (4.7:1 contra 3.6:1). Los enlaces siguen con --ap-blue-text. */
+  --ap-blue: #0071e3;
+  --ap-blue-hover: #0068d6;
   --ap-blue-text: #2997ff;
   --ap-green: #30d158;
   --ap-green-soft: rgba(48, 209, 88, 0.14);

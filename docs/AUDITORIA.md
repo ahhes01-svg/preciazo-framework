@@ -53,16 +53,19 @@ desajustes con el HTML inicial (#418).
 | `GET/POST /api/products`, `/api/refresh` | Monitoreados (listar, agregar, quitar, actualizar) | Necesita la cookie de la cuenta |
 | `/api/auth/*` | Inicio de sesión con Google | Cookie de sesión: ver «Riesgos» |
 | `GET /api/cupones` | Lista de cupones | Publicada (PR #67 de preciazo-peru) |
-| `GET /api/coupons` | Verificación en vivo de cada cupón | Al abrir Cupones y con «Actualizar» |
+| `GET /api/coupons` | Estado por fechas de cada cupón | No se usa (ver Cupones) |
 | `POST /api/client-error`, `/api/evento` | Registro de errores y eventos | |
 
 ## 5. Orden de migración (de menor a mayor riesgo)
 
 0. **Base** (este commit): Next.js + TypeScript, cabecera, rutas iguales al sitio actual, cliente
    tipado de la API, pruebas y CI. Las secciones no migradas enlazan al sitio actual.
-1. **Cupones** — ✅ migrado (10 dic; rehecho igual al actual el 11 dic: verificación en vivo con
-   `/api/coupons` y «Verificando…», botón «Actualizar», hora de la última comprobación, etiquetas
-   con ícono, medidas y colores medidos del sitio actual): misma lista (38 cupones), filtros por tienda y tipo con
+1. **Cupones** — ✅ migrado (10 dic; medidas, etiquetas con ícono y botón «Actualizar» como el
+   actual, 11 dic). Diferencia a propósito: el actual muestra «Verificando…» y una «Última
+   comprobación» a las «12:00 p. m.», pero `/api/coupons` solo compara las fechas de vigencia de
+   `config/cupones.json` (la revisión de cada cupón es manual) y la hora es fija. Aquí cada cupón
+   sale «Vigente» de entrada (la API ya filtra los vencidos), se muestra «Lista revisada el …» sin
+   hora inventada y «Actualizar» vuelve a pedir la lista: misma lista (38 cupones), filtros por tienda y tipo con
    cantidades, copiar código, vencimiento y fuente. Usa `/api/cupones` del sitio actual (PR #67 de
    preciazo-peru); mientras no esté publicada, lee la misma lista de `/cupones.js`. Comparado con
    el sitio actual en escritorio y móvil.
@@ -158,6 +161,13 @@ terminada.
 - Precios, listas y cupones se piden siempre al momento (antes la primera visita podía ver una
   copia vieja de horas antes).
 - Empates de precio pueden salir en otro orden según qué tienda responda primero.
+
+## 6 bis. Accesibilidad (11 dic)
+
+Revisión automática (axe, WCAG 2 AA) de todas las secciones en escritorio, celular y oscuro: sin
+problemas. Se corrigió el contraste de botones azules en oscuro (#0071e3 en vez de #0a84ff), de
+las pestañas y etiquetas grises de Descuentos, del número de la categoría elegida y de las cifras
+verdes en oscuro; y las variantes de producto ya no usan un rol de lista inválido.
 
 ## 7. Riesgos y decisiones pendientes
 

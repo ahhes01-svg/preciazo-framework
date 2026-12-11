@@ -73,12 +73,6 @@ export const CuponSchema = z.object({
   verifiedAt: z.string().nullish(),
 });
 export const CuponesSchema = z.object({ actualizado: z.string(), cupones: z.array(CuponSchema) });
-// Verificación en vivo de cada cupón (la hace el sitio actual al abrir la sección y con «Actualizar»).
-export const VerificacionSchema = z.object({
-  checkedAt: z.string().nullish(),
-  verifications: z.array(z.object({ id: z.string(), status: z.string() })).nullish().transform((v) => v ?? []),
-});
-export type Verificacion = z.infer<typeof VerificacionSchema>;
 export type Cupon = z.infer<typeof CuponSchema>;
 export type Cupones = z.infer<typeof CuponesSchema>;
 

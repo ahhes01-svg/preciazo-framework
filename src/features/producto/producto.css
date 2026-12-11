@@ -167,3 +167,4 @@ html.dark .pa-b.is-off { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
   .pa-fila { font-size: 13px; }
 }
 .pa-normal { font-weight: 400; }
+html.dark .pa-celdas > div.is-verde p { color: #c7c7cc; }

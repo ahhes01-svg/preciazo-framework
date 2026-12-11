@@ -17,8 +17,8 @@ html.dark .pz-cup-actualizar { background: rgba(84, 84, 88, 0.3); }
 }
 .pz-cup-gira { animation: pz-cup-gira 800ms linear infinite; }
 @keyframes pz-cup-gira { to { transform: rotate(360deg); } }
-.pz-cup-late { display: inline-flex; animation: pz-cup-late 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-@keyframes pz-cup-late { 50% { opacity: .5; } }
+.pz-cup-grilla { transition: opacity 200ms ease; }
+.pz-cup.is-actualizando .pz-cup-grilla { opacity: .6; }
 
 /* Aviso */
 .pz-cup-aviso { margin-bottom: 20px; padding: 16px; border: 1px solid var(--ap-line); border-radius: 16px; background: #fffbeb; }
