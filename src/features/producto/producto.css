@@ -146,13 +146,9 @@ html.dark .pa-b.is-off { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
 .pa-buy-txt p + p { display: flex; align-items: baseline; gap: 8px; color: var(--ap-ink); }
 .pa-buy-txt b { font-size: 20px; font-variant-numeric: tabular-nums; }
 .pa-buy-txt s { color: var(--ap-ink-2); font-size: 12px; font-weight: 400; }
-@media (prefers-reduced-motion: reduce) { .pa-buy { transition: none; } }
-
 /* Silueta mientras carga */
 .pa-skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--ap-fill), var(--ap-bg), var(--ap-fill)); background-size: 200% 100%; animation: pa-sk 1.2s infinite; }
 @keyframes pa-sk { to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .pa-skel { animation: none; } }
-
 @media (max-width: 639px) {
   .pa-pad, .pa-hero { padding: 12px; }
   .pa-hero { gap: 16px; }

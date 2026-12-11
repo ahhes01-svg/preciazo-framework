@@ -24,7 +24,7 @@ export function ElegidoFijo({ ver }: { ver: string }) {
     fetch(`/api/disponible?ref=${encodeURIComponent(ver)}`).then((r) => r.json()).then((x) => { const p = DisponibleSchema.safeParse(x); if (p.success) setEstado(p.data); }).catch(() => {});
     // También se cuenta (en los registros del servidor) que el producto no apareció.
     try { navigator.sendBeacon?.('/api/evento', new Blob([JSON.stringify({ tipo: 'comparar-elegido', encontrado: false, tienda: ver.split(':')[0], q: new URLSearchParams(location.search).get('q') || '' })], { type: 'application/json' })); } catch { /* sin red */ }
-    ref.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    ref.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [d, ver]);
   if (!d) return null;
   const tienda = d.tienda || 'la tienda';

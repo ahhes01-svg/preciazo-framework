@@ -121,10 +121,6 @@ html.pz-con-cuenta .pz-tema { display: none; }
   .pz-navq-go { height: 36px; }
   .pz-main { padding: 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .pz-lateral, .pz-lateral.is-abierto { transition: none; }
-}
-
 /* ───────── Pie ───────── */
 .pz-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 16px 32px;

@@ -18,9 +18,9 @@ export function useTema() {
       document.documentElement.classList.toggle('dark', d);
       document.documentElement.style.colorScheme = d ? 'dark' : 'light';
     };
-    // Fundido corto entre temas (si el navegador lo permite y no se pidió reducir movimiento).
+    // Fundido corto entre temas (si el navegador lo permite).
     const vt = (document as Document & { startViewTransition?: (f: () => void) => unknown }).startViewTransition;
-    if (vt && !matchMedia('(prefers-reduced-motion: reduce)').matches) vt.call(document, aplicar); else aplicar();
+    if (vt) vt.call(document, aplicar); else aplicar();
     try { localStorage.setItem(CLAVE_TEMA, d ? 'dark' : 'light'); } catch { /* sin almacenamiento */ }
     setOscuro(d);
   };

@@ -71,7 +71,6 @@
 .pz-mon-cargando { padding: 80px 0; text-align: center; color: var(--ap-ink-2); }
 .pz-mon-giro { display: block; width: 24px; height: 24px; margin: 0 auto 12px; border: 2px solid var(--ap-line); border-top-color: var(--ap-ink-2); border-radius: 50%; animation: pz-mon-giro 800ms linear infinite; }
 @keyframes pz-mon-giro { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .pz-mon-giro { animation-duration: 2s; } }
 .pz-mon-grafica svg { max-height: 200px; }
 @media (min-width: 640px) { .pz-mon-hist, .pz-mon-grafica-cab { flex-direction: row; align-items: center; justify-content: space-between; } }
 @media (max-width: 767px) {
@@ -186,7 +185,6 @@ html.dark .pz-mon-dato-v.is-good { color: #7ee2a0; }
 .pz-mon-mejor:hover { background: #d9f0e3; border-color: #9fd8b8; }
 .pz-mon-mejor:focus-visible { outline: 2px solid var(--ap-blue, #0071e3); outline-offset: 2px; }
 .pz-mon-mejor-ir { margin-left: auto; padding-left: 4px; font-weight: 600; color: #0a7a3e; white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .pz-mon-mejor { transition: none; } }
 @media (max-width: 767px) {
   [id$="-content-monitoreo"] .pz-mon-prod { grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; row-gap: 3px; }
 }

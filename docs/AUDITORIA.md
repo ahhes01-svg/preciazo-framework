@@ -108,7 +108,8 @@ desajustes con el HTML inicial (#418).
      desactualizado) y llega armada desde el servidor; la ficha técnica se lee después. Mismos datos
      que el sitio actual (11 tiendas, 15 filas, 55 datos de ficha en la prueba).
    - **Animaciones**: entrada de tarjetas, deslizamiento al reordenarse cuando responde otra tienda
-     (fundido si el salto es largo; nada con «reducir movimiento»), botón «Buscando precios…».
+     (fundido si el salto es largo), botón «Buscando precios…». Como en el sitio actual, las animaciones se ven igual para todos aunque
+     el sistema pida reducir movimiento (decisión del dueño, 11 dic).
    - **Precarga** (10 dic), mismas reglas que el sitio actual: al hacer una pausa escribiendo en el
      buscador de la portada se pide la búsqueda por adelantado (vale 10 min) y al buscar aparece al
      instante; una vez por hora, con el navegador libre, se calientan las búsquedas populares (fijas,

@@ -131,7 +131,7 @@ export function Resultados({ q }: { q: string }) {
     if (!ir) return;
     requestAnimationFrame(() => {
       const t = document.getElementById('results-title');
-      if (t) window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - 84), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (t) window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - 84), behavior: 'smooth' });
     });
   }, []);
 
@@ -188,7 +188,7 @@ export function Resultados({ q }: { q: string }) {
     }
     const t = setTimeout(() => {
       if (tocado.current) return;
-      document.querySelector('.pz-res.pz-elegido')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      document.querySelector('.pz-res.pz-elegido')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }, 500);
     return () => clearTimeout(t);
   }, [elegidoId, idxElegido, ver, q]);

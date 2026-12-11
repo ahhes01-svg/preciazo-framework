@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { eventoDeHoy, hoyLima, iniciales, TIENDAS } from './datos';
 
-// Carrusel de tiendas: se detiene con el botón, al pasar el mouse y fuera de pantalla. Con
-// «reducir movimiento» queda quieto (tema-apple.css).
+// Carrusel de tiendas: se detiene con el botón, al pasar el mouse y fuera de pantalla.
 export function CarruselTiendas() {
   const [pausa, setPausa] = useState(false);
   const [fuera, setFuera] = useState(false);
@@ -63,10 +62,6 @@ export function AvisoEvento() {
     const box = caja.current;
     const quitar = () => setAviso(null);
     if (!box?.animate) return quitar();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }).finished.then(quitar, quitar);
-      return;
-    }
     // Primero se desvanece y luego se pliega, para que lo de abajo suba sin saltar.
     const h = box.offsetHeight, mt = parseFloat(getComputedStyle(box).marginTop) || 0;
     box.style.overflow = 'hidden';
@@ -79,7 +74,7 @@ export function AvisoEvento() {
   const buscar = () => {
     const input = document.getElementById('product-search');
     if (!input) return;
-    input.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
     input.focus({ preventScroll: true });
   };
   return (

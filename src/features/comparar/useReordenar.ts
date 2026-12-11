@@ -5,7 +5,9 @@ import { useLayoutEffect, useRef } from 'react';
 // Cuando una tienda responde y la lista se reordena, cada tarjeta que ya estaba se desliza a su
 // nuevo puesto (240 ms) en lugar de saltar; si el salto es largo, aparece con un fundido breve en
 // su lugar. Si una tienda responde a mitad de un deslizamiento, sale desde donde se ve. Solo se
-// anima lo que está a la vista (con tope) y nada con «reducir movimiento».
+// anima lo que está a la vista (con tope).
+// Las animaciones se ven igual para todos, aunque el sistema pida reducir movimiento (decisión del
+// dueño, como errores.js del sitio actual).
 const TOPE = 24;
 type Anim = Animation & { _desliza?: boolean };
 
@@ -14,7 +16,6 @@ export function useReordenar(clave: unknown) {
   const anims = useRef(new Map<string, Anim>());
   useLayoutEffect(() => {
     const cards = [...document.querySelectorAll<HTMLElement>('.pz-res[data-id]')];
-    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const vh = window.innerHeight;
     const nuevas = new Map<string, { x: number; y: number }>();
     let movidas = 0;
@@ -32,7 +33,7 @@ export function useReordenar(clave: unknown) {
       const ahora = { x: r.left + window.scrollX, y: r.top + window.scrollY };
       nuevas.set(id, ahora);
       const prev = antes.current.get(id);
-      if (!prev || reducir || !c.animate) continue;   // tarjeta nueva: la anima su entrada en CSS
+      if (!prev || !c.animate) continue;   // tarjeta nueva: la anima su entrada en CSS
       const dx = prev.x + off.x - ahora.x, dy = prev.y + off.y - ahora.y;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
       const visible = (r.bottom > -200 && r.top < vh + 200) || (r.top + dy > -200 && r.top + dy < vh + 200);

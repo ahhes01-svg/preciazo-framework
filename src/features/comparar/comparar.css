@@ -149,8 +149,6 @@ html.dark .pz-b.is-pct { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
 .pz-res-sk > .pz-res-sk-precio { height: 58px; margin-top: 12px; border-radius: 8px; }
 .pz-res-sk > .pz-res-sk-btn { height: 38px; margin-top: 10px; border-radius: 6px; }
 @keyframes pz-res-sk { from { opacity: 1; } to { opacity: .55; } }
-@media (prefers-reduced-motion: reduce) { .pz-res-sk > div, .pz-res-giro { animation: none; } .pz-res { transition: none; } }
-
 /* Sin resultados / error */
 .pz-res-vacio { display: grid; place-items: center; min-height: 16rem; padding: 24px; text-align: center; }
 .pz-res-vacio-ico { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto; border-radius: 16px; background: var(--ap-fill); color: var(--ap-ink-2); }
@@ -263,9 +261,7 @@ html.dark .pz-b.is-pct { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
 .pz-res.pz-elegido { overflow: visible !important; }
 .pz-res.pz-elegido::after { content: "El que elegiste"; position: absolute; top: -11px; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 2; padding: 3px 9px;
   border-radius: 999px; background: var(--ap-blue); color: #fff; font-size: 0.75rem; font-weight: 650; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .pz-res.pz-elegido { animation: pz-elegido-in .9s ease-out 1; }
-}
+.pz-res.pz-elegido { animation: pz-elegido-in .9s ease-out 1; }
 .pz-fijo { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 16px; padding: 14px; border-radius: 18px;
   background: var(--ap-card, #fff); box-shadow: 0 0 0 2px var(--ap-blue), 0 8px 24px rgba(0, 113, 227, .14); }
 .pz-fijo > img { width: 96px; height: 96px; object-fit: contain; border-radius: 12px; background: #fff; flex: none; }
@@ -297,7 +293,5 @@ html.dark .pz-b.is-pct { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
 .pz-ir svg, .pz-monitorear svg, .pz-res-filtros svg, .pz-res-cond svg, .pz-res-contarjeta svg { flex: none; }
 
 /* Entrada corta de las tarjetas nuevas (las que ya estaban no se mueven). */
-@media (prefers-reduced-motion: no-preference) {
-  .pz-res { animation: pz-res-in 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-  @keyframes pz-res-in { from { opacity: 0; transform: translateY(6px); } }
-}
+.pz-res { animation: pz-res-in 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes pz-res-in { from { opacity: 0; transform: translateY(6px); } }
