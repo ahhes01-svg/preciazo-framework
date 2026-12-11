@@ -112,6 +112,11 @@ desajustes con el HTML inicial (#418).
    - **Animaciones**: entrada de tarjetas, deslizamiento al reordenarse cuando responde otra tienda
      (fundido si el salto es largo), botón «Buscando precios…». Como en el sitio actual, las animaciones se ven igual para todos aunque
      el sistema pida reducir movimiento (decisión del dueño, 11 dic).
+   - **Medidas en pantallas grandes** (11 dic): el sitio se centra con 1500 px de ancho máximo
+     (1760 px desde 1680 px) y los resultados pasan a 5 columnas desde 1680 px, como el actual. La
+     tarjeta de resultado reparte el alto igual: «Precio aplicable» y «Con tarjeta …» en una fila,
+     y el precio pegado a los botones. Medido contra el sitio actual en 1366, 1600, 1700 y 1920 px:
+     mismas columnas y mismo alto de tarjeta (±1 px).
    - **Precarga** (10 dic), mismas reglas que el sitio actual: al hacer una pausa escribiendo en el
      buscador de la portada se pide la búsqueda por adelantado (vale 10 min) y al buscar aparece al
      instante; una vez por hora, con el navegador libre, se calientan las búsquedas populares (fijas,

@@ -84,6 +84,8 @@ html.dark .pz-res-cargando { border-color: rgba(10, 132, 255, 0.3); background: 
 .pz-res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 12px; padding: 20px; }
 @media (min-width: 1024px) { .pz-res-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { .pz-res-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 5 columnas desde 1680 px: con 25 resultados por vez quedan 5 filas completas (como el sitio actual). */
+@media (min-width: 1680px) { .pz-res-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .pz-res { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 12px; border: 1px solid transparent; border-radius: 18px; background: #fbfbfd; transition: box-shadow 200ms ease, transform 200ms ease; }
 html.dark .pz-res { background: var(--ap-fill); }
 .pz-res:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
@@ -112,15 +114,16 @@ html.dark .pz-b.is-pct { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
 .pz-res-foto img { width: 100%; height: 100%; padding: 6%; object-fit: contain; transition: opacity 260ms ease; }
 .pz-res-foto.is-cargando img { opacity: 0; }
 .pz-res-foto-no { display: grid; justify-items: center; gap: 8px; color: #9ca3af; font-size: 12px; text-align: center; }
-.pz-res-info { display: grid; gap: 6px; }
+.pz-res-info { display: grid; grid-template-rows: auto 1fr; gap: 6px; flex: 1 1 auto; }
+/* Como el sitio actual: el nombre arriba, el precio pegado a los botones y la marca centrada en el espacio que sobra. */
 .pz-res-info h3 { margin: 0; min-height: 44px; font-size: 14px; line-height: 22px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.pz-res-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; color: var(--ap-ink-2); font-size: 12px; line-height: 16px; }
+.pz-res-meta { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 8px; min-width: 0; color: var(--ap-ink-2); font-size: 12px; line-height: 16px; }
 .pz-res-marca { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pz-res-cond { flex: none; display: flex; align-items: center; gap: 4px; }
 .pz-res-cond svg { color: var(--ap-green); }
 .pz-res-coinc { flex-basis: 100%; }
 .pz-res-precio { padding: 10px 2px; border: 1px solid transparent; border-radius: 16px; }
-.pz-res-precio-cab { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pz-res-precio-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
 .pz-res-ctx { margin: 0; color: var(--ap-ink-2); font-size: 12px; line-height: 16px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .pz-res-contarjeta { display: flex; align-items: center; gap: 4px; margin: 0; color: var(--ap-green); font-size: 12px; line-height: 16px; font-weight: 700; }
 .pz-res-montos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 4px; }

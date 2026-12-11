@@ -144,3 +144,12 @@ html.pz-con-cuenta .pz-tema { display: none; }
 
 /* Número de avisos nuevos junto a «Monitoreados». */
 .pz-nav-cuenta { margin-left: auto; min-width: 24px; padding: 2px 8px; border-radius: 999px; background: var(--ap-blue); color: #fff; font-size: 12px; font-weight: 600; line-height: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Ancho máximo del sitio, como el actual: 1500 px centrado; en pantallas de 1680 px o más, 1760 px
+   (para que los resultados quepan en 5 columnas de ~260 px). */
+@media (min-width: 1024px) {
+  .pz-cab-fila, .pz-cuerpo { max-width: 1500px; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 1680px) {
+  .pz-cab-fila, .pz-cuerpo { max-width: 1760px; }
+}
