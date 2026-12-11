@@ -32,7 +32,7 @@ export function ElegidoFijo({ ver }: { ver: string }) {
   const nota = retirado
     ? `${estado!.estado === 'agotado' ? `Se agotó hoy en ${tienda}` : `${tienda} retiró esta publicación`}. Ya lo quitamos de Descuentos. Abajo tienes las opciones que sí están disponibles.`
     : estado?.estado === 'ok'
-      ? `Sigue a la venta en ${tienda}${estado.precio ? ` a ${soles(estado.precio)}` : ''}, aunque su buscador no lo muestra para esta búsqueda. Abajo tienes otras opciones.`
+      ? `Disponible en ${tienda}${estado.precio ? ` a ${soles(estado.precio)}` : ''}. Abajo lo comparas con otras tiendas.`
       : `No lo encontramos hoy en ${tienda}: puede que se haya agotado o cambiado de precio desde nuestra revisión de anoche. Abajo tienes otras opciones.`;
   return (
     <section ref={ref} id="pz-elegido-fijo" className={`pz-fijo${retirado ? ' is-retirado' : ''}`} aria-label="Producto que elegiste en Descuentos">

@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import type { Producto } from '@/lib/api';
 import { diasMinimo, fecha, fechaDeDetalle, lecturaTarjeta, lista, money, nombreComun } from './formato';
+import { textoUsado } from '@/features/comparar/logica';
 
 type Etiqueta = NonNullable<Producto['etiqueta']>;
 
@@ -11,7 +12,11 @@ export function Tarjeta({ it, vista, entrada, revisado, hoy }: { it: Producto; v
   const { drop, rise, pct, antes, tag } = lecturaTarjeta(it, vista);
   const cambio = it.bajoEl ? cuando(fecha(it.bajoEl), revisado, hoy) : null;
   // Al comparador va el nombre común y el producto, para resaltarlo allá.
-  const comparar = `/?q=${encodeURIComponent(it.comun || nombreComun(it))}&ver=${encodeURIComponent(it.id)}&verurl=${encodeURIComponent(it.url)}`;
+  // Un reacondicionado se compara con otros reacondicionados: la búsqueda lleva la palabra (si no,
+  // el comparador buscaba el nuevo, ocultaba los usados y el elegido no aparecía).
+  const base = it.comun || nombreComun(it);
+  const consulta = textoUsado(it.nombre) && !textoUsado(base) ? `${base} reacondicionado` : base;
+  const comparar = `/?q=${encodeURIComponent(consulta)}&ver=${encodeURIComponent(it.id)}&verurl=${encodeURIComponent(it.url)}`;
   const estilo = entrada != null ? ({ '--i': String(Math.min(entrada, 11)) } as CSSProperties) : undefined;
   const ext = { target: '_blank', rel: 'noopener nofollow' } as const;
   return (

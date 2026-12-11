@@ -75,3 +75,12 @@ describe('«Bajaron de precio»: primero lo más reciente', async () => {
     expect(r.map((x: { id: string }) => x.id)).toEqual(['b', 'd', 'c', 'e', 'a']);
   });
 });
+
+describe('Comparar desde Descuentos', async () => {
+  const { textoUsado } = await import('@/features/comparar/logica');
+  it('reconoce reacondicionados', () => {
+    expect(textoUsado('iPhone 13 Pro 128GB Oro - Reacondicionado')).toBe(true);
+    expect(textoUsado('IPHONE 13 PRO MAX 128GB APPLE PLATA REACONDICIONADO')).toBe(true);
+    expect(textoUsado('Apple Iphone 13 128GB - Negro')).toBe(false);
+  });
+});

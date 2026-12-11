@@ -162,6 +162,15 @@ terminada.
   copia vieja de horas antes).
 - Empates de precio pueden salir en otro orden según qué tienda responda primero.
 
+## 6 ter. Comparar un reacondicionado desde Descuentos (11 dic)
+
+En el sitio actual, «Comparar» en un reacondicionado busca el nombre sin esa palabra: el motor
+busca el nuevo, no compara los usados y el elegido queda oculto («No encontramos … nuevo» y
+«aunque su buscador no lo muestra»). Aquí el enlace agrega «reacondicionado», el filtro parte en
+«Reacondicionados» si el elegido lo es, y no se muestran esas explicaciones: el aviso «No
+encontramos … nuevo» se omite (queda la sugerencia «Ver ofertas: …») y la tarjeta fija dice solo
+«Disponible en <tienda> a S/ …».
+
 ## 6 bis. Accesibilidad (11 dic)
 
 Revisión automática (axe, WCAG 2 AA) de todas las secciones en escritorio, celular y oscuro: sin

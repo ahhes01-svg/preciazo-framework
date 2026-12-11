@@ -7,7 +7,7 @@ import { useSesion } from '@/features/cuenta/Sesion';
 import { Objetivo } from '@/features/monitoreados/Objetivo';
 import { Icono, ICONOS } from '@/components/marco/iconos';
 import {
-  capacidades, comparaciones, esElegido, filtrar, filtrosActivos, FILTROS_INICIALES, mejor, ordenLista, parcial, precioSegun,
+  capacidades, comparaciones, esElegido, esUsado, filtrar, filtrosActivos, FILTROS_INICIALES, mejor, ordenLista, parcial, precioSegun,
   rutaNormal, sinRepetidos, soles, type Filtros, normalizar } from './logica';
 import { Tarjeta } from './Tarjeta';
 import { LogoTienda } from './LogoTienda';
@@ -139,6 +139,17 @@ export function Resultados({ q }: { q: string }) {
   const tiendas = useMemo(() => [...new Map(items.map((r) => [r.storeId, r.store])).entries()] as [string, string][], [items]);
   const nAccesorios = useMemo(() => items.filter((r) => r.kind === 'accessory').length, [items]);
   const lista = useMemo(() => filtrar(items, f), [items, f]);
+  // Si el producto elegido en Descuentos es reacondicionado, los filtros parten mostrando los
+  // reacondicionados (si no, quedaba oculto por «Solo nuevos» y aparecía el aviso «No encontramos
+  // … nuevo»). Se hace una sola vez: después manda la persona.
+  const ajustado = useRef(false);
+  useEffect(() => {
+    if (ajustado.current || !(ver || verPath) || f.condicion !== 'new') return;
+    const el = items.find((r) => esElegido(r, ver, verPath));
+    if (!el) return;
+    ajustado.current = true;
+    if (esUsado(el)) setF((x) => ({ ...x, condicion: 'refurbished' }));
+  }, [items, ver, verPath, f.condicion]);
   const verificados = useMemo(() => lista.filter((r) => r.kind === 'product' && r.priceVerified), [lista]);
   const top = useMemo(() => mejor(verificados, f.pago), [verificados, f.pago]);
   const grupos = useMemo(() => comparaciones(verificados, f.pago), [verificados, f.pago]);
@@ -261,7 +272,10 @@ export function Resultados({ q }: { q: string }) {
               <p className="pz-res-nota">Interpretación elegida: «{motor.interpretation.original}» → <strong>{motor.interpretation.label}</strong>{' '}
                 <a className="pz-res-mini" href={`/?q=${encodeURIComponent(motor.interpretation.original)}`}>Cambiar</a></p>
             ) : null}
-            {motor?.note ? <p className="pz-res-nota" role="status">{motor.note}</p> : null}
+            {/* «No encontramos X nuevo… pero hay N reacondicionados… Usa la sugerencia» no se muestra
+                (pedido del dueño, 11 dic): la sugerencia «Ver ofertas: … reacondicionado» de abajo
+                ya lleva a esos productos. */}
+            {motor?.note && !/(reacondicionad|seminuev)/i.test(motor.note) ? <p className="pz-res-nota" role="status">{motor.note}</p> : null}
             {motor?.suggestions?.length ? (
               <p className="pz-res-nota">{motor.suggestions.some((s) => / (reacondicionado|seminuevo)$/.test(s)) ? 'Ver ofertas:' : '¿Quisiste decir?'}{' '}
                 {motor.suggestions.map((s) => <a key={s} className="pz-res-mini" href={`/?q=${encodeURIComponent(s)}`}>{s}</a>)}</p>

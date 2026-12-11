@@ -101,6 +101,7 @@ export type Filtros = { tienda: string; pago: Pago; condicion: Condicion; min: s
 export const FILTROS_INICIALES: Filtros = { tienda: 'all', pago: 'all', condicion: 'new', min: '', max: '', accesorios: false };
 
 const USADO = /\b(reacondici[a-z]*|refurbished|renovado|open box|caja abierta|grado [abc]|seminuevo|usado)\b/;
+export const textoUsado = (t: string) => USADO.test(sinAcentos(t.toLowerCase()));
 export const esUsado = (r: Pick<Resultado, 'condition' | 'title'>) => (r.condition ? r.condition !== 'new' : USADO.test(sinAcentos(r.title)));
 export const tituloUsado = (t: string) => USADO.test(sinAcentos(t));
 export const precioSegun = (r: Resultado, pago: Pago) => (pago === 'standard' ? r.standardPrice ?? r.price : r.price);
