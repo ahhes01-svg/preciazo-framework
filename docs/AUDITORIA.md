@@ -53,13 +53,16 @@ desajustes con el HTML inicial (#418).
 | `GET/POST /api/products`, `/api/refresh` | Monitoreados (listar, agregar, quitar, actualizar) | Necesita la cookie de la cuenta |
 | `/api/auth/*` | Inicio de sesión con Google | Cookie de sesión: ver «Riesgos» |
 | `GET /api/cupones` | Lista de cupones | Publicada (PR #67 de preciazo-peru) |
+| `GET /api/coupons` | Verificación en vivo de cada cupón | Al abrir Cupones y con «Actualizar» |
 | `POST /api/client-error`, `/api/evento` | Registro de errores y eventos | |
 
 ## 5. Orden de migración (de menor a mayor riesgo)
 
 0. **Base** (este commit): Next.js + TypeScript, cabecera, rutas iguales al sitio actual, cliente
    tipado de la API, pruebas y CI. Las secciones no migradas enlazan al sitio actual.
-1. **Cupones** — ✅ migrado (10 dic): misma lista (38 cupones), filtros por tienda y tipo con
+1. **Cupones** — ✅ migrado (10 dic; rehecho igual al actual el 11 dic: verificación en vivo con
+   `/api/coupons` y «Verificando…», botón «Actualizar», hora de la última comprobación, etiquetas
+   con ícono, medidas y colores medidos del sitio actual): misma lista (38 cupones), filtros por tienda y tipo con
    cantidades, copiar código, vencimiento y fuente. Usa `/api/cupones` del sitio actual (PR #67 de
    preciazo-peru); mientras no esté publicada, lee la misma lista de `/cupones.js`. Comparado con
    el sitio actual en escritorio y móvil.
@@ -142,7 +145,16 @@ desajustes con el HTML inicial (#418).
 Cada etapa se compara contra el sitio actual (mismas búsquedas, mismos datos) antes de darla por
 terminada.
 
-## 6. Riesgos y decisiones pendientes
+## 6. Diferencias que se dejan a propósito (11 dic)
+
+- Producto, privacidad y términos van dentro del marco común (el actual usa cabeceras propias).
+- Monitoreados sin sesión invita a entrar en vez de mostrar la lista vacía.
+- El logo en celular se ve en su proporción (en el actual sale achatado: 91×28).
+- Precios, listas y cupones se piden siempre al momento (antes la primera visita podía ver una
+  copia vieja de horas antes).
+- Empates de precio pueden salir en otro orden según qué tienda responda primero.
+
+## 7. Riesgos y decisiones pendientes
 
 - **Sesión de usuario:** resuelto. `/api` pasa por este dominio, así que las cookies quedan aquí.
   Falta registrar en Google Cloud la dirección de vuelta de este dominio (y la del final).

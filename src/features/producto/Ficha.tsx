@@ -81,7 +81,7 @@ export async function Ficha({ q, id, from }: { q: string; id: string | null; fro
                 <span><b>Más barato en {b.store}: {money(b.price)}</b><span>Ahorras {money(ahorro)} · ver comparación</span></span><span aria-hidden="true">↓</span>
               </a>
             ) : esMejor && tiendas > 1 ? <p className="pa-es-mejor">Es el precio más bajo entre {tiendas} tiendas.</p> : null}
-            {nota.tono ? <div className="pa-mt2"><Insignia texto={nota.texto} tono={nota.tono} /></div> : <p className="pa-gris pa-mt2 pa-xs">{nota.texto}</p>}
+            {nota.tono ? <div className="pa-mt2"><Insignia texto={nota.texto} tono={nota.tono} /></div> : <p className="pa-gris pa-mt2 pa-xs pa-normal">{nota.texto}</p>}
             <div className="pa-acciones">
               <a id="mainBuy" className="pa-btn is-azul" href={s.url} target="_blank" rel="noopener">Ir a {s.store} ↗</a>
               <a className="pa-btn" href="#alerta">Avísame si baja</a>

@@ -1,18 +1,18 @@
 /* Página de producto. Medidas y distribución del sitio actual (public/producto.html). */
 .pa-pagina { padding-bottom: 96px; }
-.pa-panel { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--ap-line); border-radius: 22px; background: var(--ap-surface); }
+.pa-panel { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid transparent; border-radius: 22px; background: var(--ap-surface); }
 .pa-pad { padding: 20px; }
 .pa-mt { margin-top: 20px; }
 .pa-mt2 { margin-top: 8px; }
 .pa-mt3 { margin-top: 12px; }
 .pa-min0 { min-width: 0; }
-.pa-xs { font-size: 12px; }
+.pa-xs { font-size: 12px; line-height: 16px; }
 .pa-gris { color: var(--ap-ink-2); font-weight: 500; }
 .pa-msg { padding: 64px 16px; text-align: center; color: var(--ap-ink-2); font-size: 14px; }
 .pa-h1 { margin: 8px 0 0; font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.02em; }
 .pa-h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; }
 .pa-sub { margin: 4px 0 0; color: var(--ap-ink-2); font-size: 12px; line-height: 16px; }
-.pa-letra { margin: 8px 0 0; color: var(--ap-ink-2); font-size: 11px; line-height: 16px; }
+.pa-letra { margin: 8px 0 0; color: var(--ap-ink-2); font-size: 12px; line-height: 16px; }
 .pa-ruta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--ap-ink-2); font-size: 12px; }
 .pa-ruta a { color: var(--ap-blue-text); font-weight: 600; text-decoration: none; }
 .pa-ruta-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -33,7 +33,7 @@
 @media (min-width: 640px) { .pa-hero { grid-template-columns: 260px minmax(0, 1fr); } .pa-foto { max-width: none; } }
 .pa-origen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--ap-ink-2); font-size: 12px; }
 .pa-variantes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.pa-variantes .pa-fila { min-height: 0; padding-top: 6px; padding-bottom: 6px; }
+.pa-variantes .pa-fila { line-height: 20px; }
 .pa-variantes .pa-gris { font-size: 11px; }
 .pa-precio-caja { margin-top: 16px; padding: 10px 12px; border: 1px solid var(--ap-line); border-radius: 14px; background: var(--ap-bg); }
 .pa-precio-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -49,7 +49,7 @@ html.dark .pa-b.is-off { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
 .pa-precio-fila s { color: var(--ap-ink-2); font-size: 14px; }
 .pa-precio-extra { margin: 2px 0 0; color: var(--ap-ink); font-size: 12px; }
 .pa-precio-extra.is-gris { color: var(--ap-ink-2); }
-.pa-es-mejor { margin: 8px 0 0; color: var(--ap-green); font-size: 12px; font-weight: 600; }
+.pa-es-mejor { margin: 8px 0 0; color: var(--ap-green); font-size: 12px; line-height: 16px; font-weight: 600; }
 .pa-mas-barato { margin-top: 8px; }
 .pa-mas-barato b { display: block; color: var(--ap-green); font-size: 14px; }
 .pa-mas-barato b + span { display: block; color: var(--ap-green); font-size: 11px; }
@@ -59,6 +59,11 @@ html.dark .pa-b.is-off { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
 .pa-btn.is-azul { border-color: var(--ap-blue); background: var(--ap-blue); color: #fff; }
 .pa-btn.is-azul:hover { background: var(--ap-blue-hover); }
 .pa-btn.is-ancho { width: 100%; min-height: 44px; }
+/* Botones del resumen con las medidas del sitio actual. */
+.pa-acciones .pa-btn { min-height: 44px; border-radius: 10px; background: var(--ap-bg); line-height: 20px; }
+.pa-acciones .pa-btn:hover { background: var(--ap-fill); }
+.pa-acciones .pa-btn.is-azul { padding: 0 28px; border-radius: 999px; background: var(--ap-blue); font-size: 16px; line-height: 24px; }
+.pa-acciones .pa-btn.is-azul:hover { background: var(--ap-blue-hover); }
 .pa-btn:focus-visible, .pa-fila:focus-visible, .pa-tab:focus-visible { outline: 2px solid var(--ap-blue); outline-offset: 2px; }
 
 /* Filas (tiendas, variantes) */
@@ -161,3 +166,4 @@ html.dark .pa-b.is-off { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
   .pa-buy-txt b { font-size: 18px; }
   .pa-fila { font-size: 13px; }
 }
+.pa-normal { font-weight: 400; }

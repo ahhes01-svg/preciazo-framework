@@ -28,7 +28,8 @@ html.dark .pz-grad { background-image: linear-gradient(92deg, #2997ff 0%, #40b4f
   margin: 18px auto 0; max-width: 50ch; color: var(--ap-ink-2);
   font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); line-height: 1.4; letter-spacing: -0.016em; text-wrap: balance;
 }
-.pz-hero-form { max-width: 720px; margin: 28px auto 0; }
+.pz-hero-form { max-width: 720px; margin: 16px auto 0; }
+@media (min-width: 640px) { .pz-hero-form { margin-top: 28px; } }
 .pz-hero-caja {
   display: flex; align-items: center; gap: 8px; padding: 7px 7px 7px 10px; text-align: left;
   background: var(--ap-surface); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 999px;
@@ -57,7 +58,8 @@ html.dark .pz-hero-caja { border-color: rgba(255, 255, 255, 0.12); }
 /* Con una búsqueda, el encabezado se compacta (una línea, sin descripción). */
 .pz-hero.is-busqueda { padding-top: 28px; padding-bottom: 28px; }
 .pz-hero.is-busqueda h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.08; }
-.pz-hero.is-busqueda .pz-hero-form { margin-top: 28px; }
+@media (min-width: 640px) { .pz-hero.is-busqueda .pz-hero-form { margin-top: 28px; } }
+@media (max-width: 639px) { .pz-hero.is-busqueda { padding-bottom: 20px; } }
 @media (max-width: 639px) {
   .pz-hero { padding-left: 16px; padding-right: 16px; }
   .pz-hero-sub, .pz-hero .pz-saludo { font-size: 1rem; max-width: 32ch; }

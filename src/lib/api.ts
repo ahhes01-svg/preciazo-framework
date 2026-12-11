@@ -28,6 +28,9 @@ export class ApiError extends Error {
 // En el servidor se llama directo al sitio actual; en el navegador, a /api (reescrito en next.config).
 const base = () => (typeof window === 'undefined' ? LEGADO : '');
 
+// Precios, listas y cupones se piden siempre al momento (cache: 'no-store'): con la caché de datos
+// de Next, la primera visita después de mucho tiempo recibía la copia vieja (p. ej. de ayer) y
+// recién la siguiente la nueva. La API del sitio actual ya responde rápido.
 async function getJson<T>(path: string, schema: z.ZodType<T>, init?: RequestInit & { next?: { revalidate?: number } }): Promise<T> {
   let res: Response;
   try {
@@ -50,7 +53,7 @@ export async function getCategorias(): Promise<Categoria[]> {
 // Último recorrido del catálogo: todo lo que muestra Descuentos se vio en él.
 export const EstadoCatalogoSchema = z.object({ run: z.string().nullish(), finished: z.string().nullish() }).passthrough();
 export async function getRevisado(): Promise<string | null> {
-  const r = await getJson('/api/catalogo/estado', EstadoCatalogoSchema, { next: { revalidate: 600 } });
+  const r = await getJson('/api/catalogo/estado', EstadoCatalogoSchema, { cache: 'no-store' });
   return r.finished ?? null;
 }
 
@@ -70,6 +73,12 @@ export const CuponSchema = z.object({
   verifiedAt: z.string().nullish(),
 });
 export const CuponesSchema = z.object({ actualizado: z.string(), cupones: z.array(CuponSchema) });
+// Verificación en vivo de cada cupón (la hace el sitio actual al abrir la sección y con «Actualizar»).
+export const VerificacionSchema = z.object({
+  checkedAt: z.string().nullish(),
+  verifications: z.array(z.object({ id: z.string(), status: z.string() })).nullish().transform((v) => v ?? []),
+});
+export type Verificacion = z.infer<typeof VerificacionSchema>;
 export type Cupon = z.infer<typeof CuponSchema>;
 export type Cupones = z.infer<typeof CuponesSchema>;
 
@@ -80,11 +89,11 @@ const hoyLima = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima
 // producción).
 export async function getCupones(): Promise<Cupones> {
   try {
-    return await getJson('/api/cupones', CuponesSchema, { next: { revalidate: 300 } });
+    return await getJson('/api/cupones', CuponesSchema, { cache: 'no-store' });
   } catch (e) {
     if (!(e instanceof ApiError) || e.status !== 404) throw e;
   }
-  const res = await fetch(`${LEGADO}/cupones.js`, { next: { revalidate: 300 } });
+  const res = await fetch(`${LEGADO}/cupones.js`, { cache: 'no-store' });
   if (!res.ok) throw new ApiError(`/cupones.js respondió ${res.status}`, res.status);
   const m = /var todos = (\[[\s\S]*?\]);\n/.exec(await res.text());
   if (!m) throw new ApiError('/cupones.js tiene otra forma');
@@ -138,7 +147,7 @@ export type Faceta = z.infer<typeof FacetaSchema>;
 
 // `consulta` es la parte después de «?» (ver features/descuentos/estado.ts: aConsulta).
 export function getListado(consulta: string, init?: { signal?: AbortSignal }): Promise<Listado> {
-  return getJson(`/api/categoria?${consulta}`, ListadoSchema, { next: { revalidate: 120 }, signal: init?.signal });
+  return getJson(`/api/categoria?${consulta}`, ListadoSchema, { cache: 'no-store', signal: init?.signal });
 }
 
 // ───────── Comparar: resultados de búsqueda ─────────
@@ -206,7 +215,7 @@ export const DetallesSchema = z.object({
 }).passthrough();
 export type Detalles = z.infer<typeof DetallesSchema>;
 const consultaFicha = (q: string, id?: string | null) => `q=${encodeURIComponent(q)}${id ? `&id=${encodeURIComponent(id)}` : ''}`;
-export const getFicha = (q: string, id?: string | null) => getJson(`/api/product?${consultaFicha(q, id)}`, FichaSchema, { next: { revalidate: 300 } });
+export const getFicha = (q: string, id?: string | null) => getJson(`/api/product?${consultaFicha(q, id)}`, FichaSchema, { cache: 'no-store' });
 export const getDetalles = (q: string, id?: string | null) => getJson(`/api/product-details?${consultaFicha(q, id)}`, DetallesSchema);
 
 // ───────── Portada: «Dónde se ahorra más hoy» ─────────
@@ -220,7 +229,7 @@ export const PortadaSchema = z.object({
 }).passthrough();
 export type OfertaPortada = z.infer<typeof OfertaPortadaSchema>;
 export const getPortada = (qs: string[]) =>
-  getJson(`/api/portada?${qs.map((q) => `q=${encodeURIComponent(q)}`).join('&')}`, PortadaSchema, { next: { revalidate: 600 } });
+  getJson(`/api/portada?${qs.map((q) => `q=${encodeURIComponent(q)}`).join('&')}`, PortadaSchema, { cache: 'no-store' });
 
 // ───────── Cuenta (sesión con Google) ─────────
 // Las cookies de sesión las pone el sitio actual; como /api pasa por este mismo dominio, quedan
