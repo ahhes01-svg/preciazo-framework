@@ -1,4 +1,4 @@
-import { getFicha, type OfertaFicha } from '@/lib/api';
+import { getFichaElegida, type OfertaFicha } from '@/lib/api';
 import { LogoTienda } from '@/features/comparar/LogoTienda';
 import { condicion, consejos, enlaceProducto, MIN_DIAS, money, notaHistorial, veredicto } from './datos';
 import { AlertaPrecio, BarraCompra, Compartir, FichaTecnica, Grafico, Pestanas } from './Interactivos';
@@ -11,7 +11,7 @@ const Insignia = ({ texto, tono }: { texto: string; tono?: string }) => <span cl
 export async function Ficha({ q, id, from }: { q: string; id: string | null; from: string }) {
   const volver = from ? `/?q=${encodeURIComponent(from)}` : '/';
   let d;
-  try { d = await getFicha(q, id); } catch (e) {
+  try { d = await getFichaElegida(q, id, from); } catch (e) {
     return <Mensaje>No se pudo cargar el producto: {e instanceof Error ? e.message : 'error'}. <a href={volver}>Volver</a></Mensaje>;
   }
   if (!d.found || !d.best) {

@@ -169,6 +169,22 @@ export function capacidades(q: string, titulos: string[]): string[] {
 }
 
 // ───────── producto elegido desde Descuentos (?ver=tienda:id&verurl=…) ─────────
+// Búsqueda para la página de producto. El motor arma `detailQuery` con la marca, la familia y el
+// número de modelo, pero pierde las palabras que van ANTES del número («AirPods Pro 3» → «airpods 3»,
+// que abre otro producto). Si alguna palabra de la búsqueda está en el título y falta en
+// `detailQuery`, se usa la búsqueda de la persona más la capacidad que puso el motor:
+// «samsung galaxy s26 ultra» + «256gb».
+export function consultaDetalle(detailQuery: string, q: string, titulo: string): string {
+  const pal = (t: string) => sinAcentos(t).split(' ').filter((x) => x.length >= 2 || /^\d+$/.test(x));
+  const enTitulo = new Set(pal(titulo));
+  const enDetalle = new Set(pal(detailQuery));
+  const deQ = pal(q);
+  const todasEnTitulo = deQ.length > 0 && deQ.every((x) => enTitulo.has(x));
+  if (!todasEnTitulo || deQ.every((x) => enDetalle.has(x))) return detailQuery;
+  const extra = detailQuery.split(/\s+/).filter((x) => /^\d+(gb|tb)$/i.test(x) && !deQ.includes(x.toLowerCase()));
+  return [q.trim(), ...extra].join(' ');
+}
+
 export function rutaNormal(u: string | null | undefined): string {
   try { const x = new URL(u || '', 'https://preciazo.pe'); return x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, '').toLowerCase(); } catch { return ''; }
 }

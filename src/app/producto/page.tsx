@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Esqueleto, Ficha, Mensaje } from '@/features/producto/Ficha';
-import { getFicha } from '@/lib/api';
+import { getFichaElegida } from '@/lib/api';
 
 type Props = PageProps<'/producto'>;
 const uno = (v: string | string[] | undefined) => ((Array.isArray(v) ? v[0] : v) ?? '').trim();
@@ -12,7 +12,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const sp = await props.searchParams;
   const q = uno(sp.q), id = uno(sp.id) || null;
   if (q.length < 2) return { title: 'Producto' };
-  const d = await getFicha(q, id).catch(() => null);
+  const d = await getFichaElegida(q, id, uno(sp.from)).catch(() => null);
   const nombre = d?.selected?.title || d?.title || q;
   return { title: { absolute: `${nombre} · Preciazo Perú` } };
 }

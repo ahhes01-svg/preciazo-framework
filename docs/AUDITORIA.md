@@ -172,6 +172,15 @@ encontramos … nuevo» se omite (queda la sugerencia «Ver ofertas: …») y la
 «Disponible en <tienda> a S/ …». Si alguien busca a mano un modelo que solo existe reacondicionado,
 se pasa directo a «… reacondicionado» con el filtro en «Reacondicionados» (antes: «0 productos»).
 
+## 6 quinquies. «Detalles» abre el producto tocado (11 dic)
+
+En 60 tarjetas de 12 búsquedas populares, 15 abrían la ficha de otro producto (también en el
+actual): «AirPods Pro 3» abría «AirPods 3 reacondicionados», una laptop Ryzen 7 abría una Ryzen 3,
+etc. Causas: la búsqueda de detalle del motor pierde palabras antes del número de modelo («pro»)
+y a veces no trae ese producto entre las ofertas exactas. Ahora la búsqueda conserva las palabras
+de la persona que están en el título, y si la ficha no trae el producto elegido se vuelve a pedir
+con la búsqueda original. Resultado: 60 de 60 coinciden.
+
 ## 6 quater. Rendimiento (11 dic, Lighthouse en celular)
 
 Portada 81–93, Descuentos 68, Cupones 93 (el actual: portada 87, Descuentos 71). Accesibilidad,

@@ -80,3 +80,14 @@ describe('precarga de búsquedas (mismas listas que el sitio actual)', async () 
     expect(sirve({ checks: [{ id: 'falabella', status: 'error' }, { id: 'claro', status: 'ok' }] } as never)).toBe(true);
   });
 });
+
+describe('búsqueda de «Detalles»', async () => {
+  const { consultaDetalle } = await import('@/features/comparar/logica');
+  it('no pierde «Pro» antes del número de modelo', () => {
+    expect(consultaDetalle('airpods 3', 'airpods pro 3', 'Audífonos Airpods Pro 3')).toBe('airpods pro 3');
+  });
+  it('con una búsqueda amplia usa la del motor', () => {
+    expect(consultaDetalle('iphone 17 pro 256gb', 'iphone', 'iPhone 17 Pro 256GB Naranja')).toBe('iphone 17 pro 256gb');
+    expect(consultaDetalle('galaxy s26 ultra 256gb', 'samsung galaxy s26 ultra', 'Samsung Galaxy S26 Ultra 256GB')).toBe('samsung galaxy s26 ultra 256gb');
+  });
+});

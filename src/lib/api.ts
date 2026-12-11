@@ -212,6 +212,18 @@ const consultaFicha = (q: string, id?: string | null) => `q=${encodeURIComponent
 export const getFicha = (q: string, id?: string | null) => getJson(`/api/product?${consultaFicha(q, id)}`, FichaSchema, { cache: 'no-store' });
 export const getDetalles = (q: string, id?: string | null) => getJson(`/api/product-details?${consultaFicha(q, id)}`, DetallesSchema);
 
+// Ficha del producto que la persona eligió. Si la búsqueda de detalle no lo trae entre las ofertas
+// exactas (pasa con algunos modelos: la búsqueda del motor es más corta que el título), se vuelve a
+// pedir con la búsqueda original, que sí lo traía. Así la página muestra el producto que se tocó y
+// no otro parecido.
+export async function getFichaElegida(q: string, id: string | null, from?: string | null): Promise<Ficha> {
+  const d = await getFicha(q, id);
+  const otra = (from || '').trim();
+  if (!id || d.selected || !otra || otra.toLowerCase() === q.trim().toLowerCase()) return d;
+  const r = await getFicha(otra, id).catch(() => null);
+  return r?.found && r.selected ? r : d;
+}
+
 // ───────── Portada: «Dónde se ahorra más hoy» ─────────
 export const OfertaPortadaSchema = z.object({
   kind: z.string().nullish(), tier: z.string().nullish(), priceVerified: z.boolean().nullish(),
