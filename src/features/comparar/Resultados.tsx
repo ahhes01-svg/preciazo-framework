@@ -12,7 +12,6 @@ import {
 import { Tarjeta } from './Tarjeta';
 import { LogoTienda } from './LogoTienda';
 import { useReordenar } from './useReordenar';
-import { TambienEn } from './TambienEn';
 import { cortarPrecarga, guardada, recordarBusqueda } from './precarga';
 import { PanelFiltros } from './Filtros';
 import { ElegidoFijo } from './Elegido';
@@ -352,7 +351,6 @@ export function Resultados({ q }: { q: string }) {
           {grilla}
         </div>
       )}
-      {!cargando && estado !== 'error' ? <TambienEn q={q} /> : null}
 
       {panel ? <PanelFiltros f={f} setF={setF} tiendas={tiendas} nAccesorios={nAccesorios} total={lista.length} cerrar={() => setPanel(false)} limpiar={limpiar} hayActivos={activos.length > 0} /> : null}
       {nuevo ? <Objetivo p={nuevo} nuevo cerrar={() => setNuevo(null)} guardado={() => window.dispatchEvent(new Event('pz:monitoreo'))} /> : null}
