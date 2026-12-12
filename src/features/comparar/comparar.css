@@ -300,3 +300,13 @@ html.dark .pz-b.is-pct { background: rgba(255, 159, 10, 0.15); color: #ffb35c; }
 /* Entrada corta de las tarjetas nuevas (las que ya estaban no se mueven). */
 .pz-res { animation: pz-res-in 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 @keyframes pz-res-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* «Búscalo también en»: tiendas que no se consultan automáticamente. */
+.pz-tambien { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; padding: 16px; border: 1px solid var(--ap-line); border-radius: 16px; background: var(--ap-surface); }
+.pz-tambien-t { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ap-ink); }
+.pz-tambien-p { margin: 4px 0 0; font-size: 13px; line-height: 18px; color: var(--ap-ink-2); }
+.pz-tambien-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.pz-tambien-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--ap-line); border-radius: 999px; background: var(--ap-bg); color: var(--ap-ink); font-size: 14px; font-weight: 500; text-decoration: none; }
+.pz-tambien-btn:hover { background: var(--ap-fill); }
+.pz-tambien-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--ap-blue) 45%, transparent); outline-offset: 2px; }
+@media (min-width: 768px) { .pz-tambien { flex-direction: row; align-items: center; justify-content: space-between; } .pz-tambien-btns { flex: none; } }

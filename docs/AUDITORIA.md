@@ -223,3 +223,10 @@ verdes en oscuro; y las variantes de producto ya no usan un rol de lista inváli
 - **Plan de Vercel:** Hobby es solo para uso no comercial.
 - **Mientras dura la migración**, las funciones nuevas de interfaz conviene hacerlas aquí y no en
   el sitio actual, para no hacerlas dos veces. Los arreglos del motor siguen en `preciazo-peru`.
+
+## 6 octies. Tiendas EFE y La Curacao: enlace a su buscador (11 dic 2026)
+
+- No se consultan automáticamente: bloquean consultas de programas (HTTP 426 en `config/sources.json`) y su robots.txt prohíbe `/catalogsearch/`. No se extraen precios.
+- Al terminar cada comparación (con o sin resultados, salvo error) aparece «Búscalo también en» con dos botones que abren el buscador de cada tienda con la misma búsqueda, en otra pestaña (`rel="noopener noreferrer nofollow"`). Solo los abre la persona con un clic.
+- Usan Magento: el patrón correcto es `/catalogsearch/result/?q=`. El patrón VTEX (`/{término}?_q=…&map=ft`) da 404.
+- Comprobado en escritorio (1440) y celular (375): sin errores de consola, botones de 40px con foco visible, texto «(se abre en otra pestaña)» para lectores de pantalla.
